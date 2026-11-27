@@ -318,6 +318,10 @@ main:focus {
   max-width: min(100%, 62ch);
 }
 
+.cs-shots img.cs-component {
+  max-width: min(100%, 26rem);
+}
+
 .cs-shots figcaption {
   margin-top: 0.75rem;
   font-size: var(--fs-meta);

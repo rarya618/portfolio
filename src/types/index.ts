@@ -5,6 +5,8 @@ export interface StepImage {
   caption?: string;
   /** A desktop screenshot with no frame of its own: rounder corners, and no wider than the text when shown alone */
   desktop?: boolean;
+  /** One component rather than a whole screen, shown near its real size instead of filling the column */
+  component?: boolean;
 }
 
 export interface ProcessStep {
