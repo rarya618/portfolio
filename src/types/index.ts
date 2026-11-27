@@ -1,6 +1,8 @@
 export interface StepImage {
   src: string;
   alt: string;
+  /** A short visible label under the image, e.g. "before" */
+  caption?: string;
 }
 
 export interface ProcessStep {

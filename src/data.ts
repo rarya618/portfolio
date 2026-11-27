@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
           number: 2,
           title: 'design',
           body: 'jumped straight into figma before writing any swift. the first thing i designed was the landing page. initially a 3x3 grid for recents and top songs with a picker at the top to switch views. it looked clunky, caused loading issues, and needed workarounds i didn\'t want. redesigned it as a vertical scroll with five items per section and a see more button. that one change let me use system defaults throughout, improved loading, and removed all the workarounds.',
-          image: { src: '/projects/tracksense/landing-redesign.webp', alt: 'the first library page, a sideways-scrolling grid with a recents, songs, albums and artists picker, next to the redesign: tiles for songs, albums, artists and playlists above a vertical recently played list with see more' },
+          image: { src: '/projects/tracksense/first-library.webp', alt: 'the first library page, a sideways-scrolling grid with a recents, songs, albums and artists picker', caption: 'before. the redesign is the library page under what shipped.' },
         },
         {
           number: 3,
