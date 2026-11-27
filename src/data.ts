@@ -14,9 +14,7 @@ export const PROJECTS: Project[] = [
     process: {
       shipped: [
         { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls, a speaker picker, lyrics and the queue' },
-        { src: '/projects/tracksense/library.webp', alt: 'the library page: tiles for songs, albums, artists and playlists above recently played, with play counts' },
-        { src: '/projects/tracksense/songs.webp', alt: 'the songs list, a to z with play counts beside each song, an alphabet index down the side and the mini player above the tab bar' },
-      ],
+        { src: '/projects/tracksense/library.webp', alt: 'the library page: tiles for songs, albums, artists and playlists above recently played, with play counts' },      ],
       summary:
         'had the idea about three years ago because i kept having to open the mac app just to check my listening stats. only got around to building it last september. it was the perfect excuse to learn swift, and my process for learning anything is by doing. what was supposed to be a short project kept evolving into something no other app on the store does.',
       steps: [
@@ -24,6 +22,7 @@ export const PROJECTS: Project[] = [
           number: 1,
           title: 'research & catalyst',
           body: 'used a lot of stats apps before jumping in. most were years out of date, too slow, and felt abandoned. last.fm scrobbling was an option but added an unnecessary dependency when apple\'s own musickit already exposed the data natively. that settled it. i just wanted something fast, native, and well-designed on my phone.',
+          image: { src: '/projects/tracksense/songs.webp', alt: 'the songs list, a to z with play counts beside each song, an alphabet index down the side and the mini player above the tab bar', caption: 'play counts on every song, no mac needed.' },
         },
         {
           number: 2,
