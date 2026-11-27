@@ -6,7 +6,7 @@ import Footer from './Footer';
 
 export default function SpeakingPage() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Helmet>
         <title>Speaking — Russal Arya</title>
         <meta name="description" content="Talks by Russal Arya, including how Firebase detects disconnects, from DevFest Melbourne 2026." />

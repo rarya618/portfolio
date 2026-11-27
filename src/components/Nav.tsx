@@ -54,15 +54,21 @@ export default function Nav() {
         <button
           className="hamburger"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label="Menu"
+          aria-controls="mobile-menu"
           aria-expanded={open}
           style={{
             flexDirection: 'column',
             gap: '5px',
+            alignItems: 'center',
+            justifyContent: 'center',
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            padding: '4px',
+            // 44px tap area; the negative margin keeps the lines aligned to the page edge
+            minWidth: '44px',
+            minHeight: '44px',
+            marginRight: '-12px',
           }}
         >
           <span style={{ display: 'block', width: '20px', height: '1px', background: 'var(--fg)', opacity: open ? 0 : 0.85, transition: 'opacity 0.2s' }} />
@@ -74,7 +80,10 @@ export default function Nav() {
       {/* Mobile menu */}
       <div
         ref={menuRef}
+        id="mobile-menu"
         className="mobile-menu"
+        // a closed menu is only transparent, so take it out of the tab order and the accessibility tree
+        inert={!open}
         style={{
           position: 'fixed',
           inset: 0,

@@ -25,7 +25,7 @@ function renderWithLinks(text: string) {
 
 export default function CommunityPage() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Helmet>
         <title>GDG Sydney · Russal Arya</title>
         <meta name="description" content="Russal Arya organises GDG Sydney, a community of 2,000+ developers. The events they have hosted and run, from workshops to talks." />

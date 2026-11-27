@@ -19,12 +19,13 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <a href="#main" className="skip-link">skip to content</a>
       <div key={pathname} className="page">
       <Routes>
       <Route
         path="/"
         element={
-          <main>
+          <main id="main" tabIndex={-1}>
             <Helmet>
               <title>Russal Arya — Software Engineer</title>
               <meta name="description" content="Sydney-based software engineer. I design and build apps for iOS and the web. Creator of TrackSense, Checkpad, and more." />
@@ -33,7 +34,6 @@ export default function App() {
               <meta property="og:description" content="Sydney-based software engineer. I design and build apps for iOS and the web. Creator of TrackSense, Checkpad, and more." />
               <meta property="og:url" content="https://russal.dev" />
             </Helmet>
-            <a href="#work" className="skip-link">skip to content</a>
             <Nav />
             <Hero />
             <Work />

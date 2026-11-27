@@ -4,7 +4,7 @@ import Nav from './Nav';
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Helmet>
         <title>404 — Russal Arya</title>
       </Helmet>

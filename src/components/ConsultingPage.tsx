@@ -8,7 +8,7 @@ const proof = (slug?: string) => PROJECTS.find(p => p.slug === slug)?.name.toLow
 
 export default function ConsultingPage() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Helmet>
         <title>Consulting — Russal Arya</title>
         <meta name="description" content="Contract engineering work with startups and studios — full-stack web, iOS, Firebase, and technical advisory." />

@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { PROJECTS, TECH_URLS } from '../data';
 import Nav from './Nav';
 import Footer from './Footer';
+import NotFound from './NotFound';
 
 // case studies read in the same order as the home page, looping back to the first
 const caseStudies = PROJECTS.filter(p => p.process);
@@ -30,20 +31,7 @@ export default function ProjectPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = PROJECTS.find(p => p.slug === slug);
 
-  if (!project) {
-    return (
-      <main>
-        <Nav />
-        <section style={{ padding: '8vmin 8vw' }}>
-          <Link to="/#work" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '3rem' }}>
-            ← back
-          </Link>
-          <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1rem' }}>## 404</p>
-          <p style={{ fontSize: 'var(--fs-lead)', opacity: 0.9 }}>project not found.</p>
-        </section>
-      </main>
-    );
-  }
+  if (!project) return <NotFound />;
 
   const { process } = project;
 
@@ -57,7 +45,7 @@ export default function ProjectPage() {
   const pageUrl = `https://russal.dev/project/${project.slug}`;
 
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
