@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
   {
     id: 7,
     slug: 'gdg-sydney',
-    name: 'GDG Sydney & DevFest',
+    name: 'GDG Sydney',
     description:
       'The website and back office for GDG Sydney, including DevFest Sydney 2026, our annual conference. gdgsydney.com has the meetups, the speak form and the DevFest archive, with events, team and sponsors loaded live from Bevy. Behind it, app.gdgsydney.com is where organisers review talks, run volunteers and send every email, and where speakers sign in to manage their talks. I was the only developer, with 850+ commits across the two from June to November.',
     mode: 'Design + Engineering',

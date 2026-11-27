@@ -48,7 +48,7 @@ An engineer first: Russal ships production iOS and web apps, mostly solo, and de
 
 ## Evidence on Hand
 
-- Shipped projects with live URLs: TrackSense (tracksense.fm, App Store), Checkpad (checkpad.app), GDG Sydney & DevFest (gdgsydney.com and its back office app.gdgsydney.com, which DevFest Sydney 2026 ran on; 850+ commits across both repos, sole developer), Tailr (tailr.russal.dev). DermaNote has no public URL.
+- Shipped projects with live URLs: TrackSense (tracksense.fm, App Store), Checkpad (checkpad.app), GDG Sydney (gdgsydney.com and its back office app.gdgsydney.com, which DevFest Sydney 2026 ran on; 850+ commits across both repos, sole developer), Tailr (tailr.russal.dev). DermaNote has no public URL.
 - Case-study images in `public/projects/`; Checkpad Figma file linked from its case study.
 - GDG Sydney events in `GDG_EVENTS`; one talk (DevFest Melbourne 2026, Firebase presence) with a demo and code.
 - No testimonials, client logos or consulting case studies exist yet. Don't invent them.
