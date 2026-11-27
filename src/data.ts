@@ -10,6 +10,7 @@ export const PROJECTS: Project[] = [
     mode: 'Design + Engineering',
     tags: ['SwiftUI', 'MusicKit', 'React', 'Tailwind', 'Firebase', 'Claude Code'],
     url: 'https://tracksense.fm',
+    designUrl: 'https://www.figma.com/design/fGNJmlirAUPAvan1Jmjf14/TrackSense',
     process: {
       summary:
         'had the idea about three years ago because i kept having to open the mac app just to check my listening stats. only got around to building it last september. it was the perfect excuse to learn swift, and my process for learning anything is by doing. what was supposed to be a short project kept evolving into something no other app on the store does.',
