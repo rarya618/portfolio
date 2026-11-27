@@ -92,13 +92,13 @@ export const PROJECTS: Project[] = [
     slug: 'tailr',
     name: 'Tailr',
     description:
-      'Paste in a job listing or its URL and Tailr uses the Claude API to pull out the skills, qualifications and tone it\'s asking for, ranked by importance. Upload your resume and it scores how well you match. I built it in Next.js while I was job hunting.',
+      'Paste in a job listing or its URL and Tailr uses the Claude API to pull out the skills, qualifications and tone it\'s asking for, ranked by importance. Upload your resume and it scores how well you match. I built it in Next.js.',
     mode: 'Design + Engineering',
     tags: ['Next.js', 'Claude API', 'TypeScript', 'Claude Code'],
     url: 'https://tailr.russal.dev',
     process: {
       summary:
-        'built tailr while i was actively applying for jobs. i kept struggling to isolate the right keywords from job listings: what actually matters versus what\'s boilerplate. it was also my first time using next.js, so i was learning the framework and solving a real problem at the same time. i was also using it the whole time i was building it, so i found problems straight away.',
+        'built tailr because i kept struggling to isolate the right keywords from job listings: what actually matters versus what\'s boilerplate. it was also my first time using next.js, so i was learning the framework and solving a real problem at the same time. i was also using it the whole time i was building it, so i found problems straight away.',
       steps: [
         {
           number: 1,
