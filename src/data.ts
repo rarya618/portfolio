@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
     designUrl: 'https://www.figma.com/design/PDbJHFMHYOi45MJd5ro6Lp/Checkpad',
     process: {
       shipped: [
-        { src: '/projects/checkpad/event-analytics.webp', alt: 'event analytics: check-ins, walk-ins, the busiest 15 minutes and arrivals over time' },
+        { src: '/projects/checkpad/event-analytics.webp', alt: 'event analytics: 41 people came, 4 of them walk-ins, with check-ins split into pre-registered and walk-ins and broken down by ticket type', desktop: true },
       ],
       summary:
         'a friend at [gdg sydney](/community) was venting about how painful bevy\'s check-in was. i came up with a fix and had the core working in two hours. it went on to run check-in at 14 events across two gdg chapters, and i\'ve now rebuilt it from scratch as checkpad so any meetup can use it.',
@@ -188,13 +188,13 @@ export const PROJECTS: Project[] = [
           number: 1,
           title: 'the problem with bevy',
           body: 'bevy\'s check-in makes staff scan each attendee\'s own qr code, from a pdf the attendee has to find and download from their email. meetup signups don\'t have a qr code at all, so they get checked in by hand, and so do walk-ins. people spent a lot of time at the door just hunting for the code. the fix was to flip it. one qr code at the entrance for everyone: scan it, enter your email, and the app does the rest. if you\'re registered, you\'re checked in. if not, you add your name and you\'re registered and checked in on the spot.',
-          image: { src: '/projects/checkpad/qr-code.webp', alt: 'one qr code for the whole event, shown at the door' },
+          image: { src: '/projects/checkpad/qr-code.webp', alt: 'the venue display: the event name beside one qr code for the whole event, with scan to check in and the event link', desktop: true },
         },
         {
           number: 2,
           title: 'building it',
           body: 'the core, a real-time database and a dashboard, took two hours. after that came google sign-in, roles, bevy csv import and walk-in registration. walk-ins get numbered tickets, and a firebase transaction hands out each number, so several staff phones can add walk-ins at once without two people getting the same ticket. i also used material ui for the first time, as a challenge. i won\'t again: it made simple things harder than tailwind does.',
-          image: { src: '/projects/checkpad/attendees-dashboard.webp', alt: 'attendees dashboard showing 41 of 109 checked in, split into pre-registered and walk-ins, above the attendee list' },
+          image: { src: '/projects/checkpad/attendees-dashboard.webp', alt: 'attendees dashboard showing 41 of 109 checked in, split into pre-registered and walk-ins, above the attendee list with numbered walk-in tickets', caption: 'made-up seed data, not real attendees.', desktop: true },
         },
         {
           number: 3,
