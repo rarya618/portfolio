@@ -19,7 +19,7 @@ export default function Footer() {
           linkedin
         </a>
         <a href={CONTACT.resume} target="_blank" rel="noreferrer" style={{ fontSize: 'var(--fs-body)', opacity: 0.95 }}>
-          resume ↗
+          resume
         </a>
       </div>
 

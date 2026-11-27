@@ -67,7 +67,7 @@ export default function SpeakingPage() {
                   <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: 'var(--fs-meta)', opacity: 0.85 }}>
                     {talk.links.map((link) => (
                       <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="prose-link">
-                        {link.label} ↗
+                        {link.label}
                       </a>
                     ))}
                   </div>

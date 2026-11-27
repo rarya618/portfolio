@@ -11,9 +11,9 @@ export default function Community() {
         <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>[01]</span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.5rem' }}>
-            <a href="https://gdg.community.dev/gdg-sydney/" target="_blank" rel="noreferrer" className="prose-link">
+            <Link to="/community" className="prose-link">
               gdg sydney
-            </a>
+            </Link>
           </h3>
           <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: '0.875rem' }}>
             organiser for a community of 2,000+ developers. i host workshops and manage speaker relations with google. for my own events i make all the design assets myself: banners, thumbnails, presentations and display videos.

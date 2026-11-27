@@ -17,22 +17,22 @@ export const PROJECTS: Project[] = [
         {
           number: 1,
           title: 'research & catalyst',
-          body: 'used a lot of stats apps before jumping in. most were years out of date, too slow, and felt abandoned. [last.fm](https://last.fm) scrobbling was an option but added an unnecessary dependency when apple\'s own [musickit](https://developer.apple.com/musickit/) already exposed the data natively. that settled it. i just wanted something fast, native, and well-designed on my phone.',
+          body: 'used a lot of stats apps before jumping in. most were years out of date, too slow, and felt abandoned. last.fm scrobbling was an option but added an unnecessary dependency when apple\'s own musickit already exposed the data natively. that settled it. i just wanted something fast, native, and well-designed on my phone.',
         },
         {
           number: 2,
           title: 'design',
-          body: 'jumped straight into [figma](https://figma.com) before writing any swift. the first thing i designed was the landing page. initially a 3x3 grid for recents and top songs with a picker at the top to switch views. it looked clunky, caused loading issues, and needed workarounds i didn\'t want. redesigned it as a vertical scroll with six items per section and a see all button. that one change let me use system defaults throughout, improved loading, and removed all the workarounds.',
+          body: 'jumped straight into figma before writing any swift. the first thing i designed was the landing page. initially a 3x3 grid for recents and top songs with a picker at the top to switch views. it looked clunky, caused loading issues, and needed workarounds i didn\'t want. redesigned it as a vertical scroll with six items per section and a see all button. that one change let me use system defaults throughout, improved loading, and removed all the workarounds.',
         },
         {
           number: 3,
           title: 'engineering & the pivot',
-          body: 'built v1 around the system player. felt fine until i realised [musickit](https://developer.apple.com/musickit/) doesn\'t expose queue items through it, which was a dead end for building anything beyond stats. switching to the application player runs a sandboxed environment inside the app separate from the system. it was disappointing at first, but it ended up being the right call. full control over playback and queue, a completely distinct experience from every other music app, and tapping a song from the [dynamic island](https://developer.apple.com/design/human-interface-guidelines/dynamic-island) or lock screen opens tracksense instead of apple music. no other app does that. that\'s when it stopped being a stats app and became a music app powered by apple music. real-time sync runs on [firebase realtime database](https://firebase.google.com/products/realtime-database), low latency, free to scale, and i already knew the sdk. integrating firebase into swift was a pain though. surprisingly little support out there for it.',
+          body: 'built v1 around the system player. felt fine until i realised musickit doesn\'t expose queue items through it, which was a dead end for building anything beyond stats. switching to the application player runs a sandboxed environment inside the app separate from the system. it was disappointing at first, but it ended up being the right call. full control over playback and queue, a completely distinct experience from every other music app, and tapping a song from the dynamic island or lock screen opens tracksense instead of apple music. no other app does that. that\'s when it stopped being a stats app and became a music app powered by apple music. real-time sync runs on firebase realtime database, low latency, free to scale, and i already knew the sdk. integrating firebase into swift was a pain though. surprisingly little support out there for it.',
         },
         {
           number: 4,
           title: 'auth',
-          body: 'auth wasn\'t planned from the start. the app launched with [firebase](https://firebase.google.com) anonymous sign in, no login, no passwords, no friction. it worked until users told me they wanted to control their music from other devices. that\'s when i built auth codes, short codes you enter to sign in on a new device without a password. the codes are hashed and never stored in plain text. when you enter one, the hash is compared. the code is only visible once when it\'s created and disappears when you close the screen. regenerating a new one revokes the old one. recovery emails cover the case where someone loses access entirely. share codes go further, giving scoped access to your account so someone else can control playback without touching anything else. similar to permissions in google docs, but for your music.',
+          body: 'auth wasn\'t planned from the start. the app launched with firebase anonymous sign in, no login, no passwords, no friction. it worked until users told me they wanted to control their music from other devices. that\'s when i built auth codes, short codes you enter to sign in on a new device without a password. the codes are hashed and never stored in plain text. when you enter one, the hash is compared. the code is only visible once when it\'s created and disappears when you close the screen. regenerating a new one revokes the old one. recovery emails cover the case where someone loses access entirely. share codes go further, giving scoped access to your account so someone else can control playback without touching anything else. similar to permissions in google docs, but for your music.',
         },
       ],
       decisions: [
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     url: 'https://tailr.russal.dev',
     process: {
       summary:
-        'built tailr while i was actively applying for jobs. i kept struggling to isolate the right keywords from job listings: what actually matters versus what\'s boilerplate. it was also my first time using [next.js](https://nextjs.org), so i was learning the framework and solving a real problem at the same time. i was also using it the whole time i was building it, so i found problems straight away.',
+        'built tailr while i was actively applying for jobs. i kept struggling to isolate the right keywords from job listings: what actually matters versus what\'s boilerplate. it was also my first time using next.js, so i was learning the framework and solving a real problem at the same time. i was also using it the whole time i was building it, so i found problems straight away.',
       steps: [
         {
           number: 1,
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
         {
           number: 2,
           title: 'building the keyword extractor',
-          body: 'the core of tailr is a structured prompt to the [claude api](https://anthropic.com) that returns a consistent json shape: technical skills, soft skills, required qualifications, nice-to-haves, industry domain, and a bonus: the company name and job title extracted directly from the listing. when a url is provided instead of pasted text, [cheerio](https://cheerio.js.org) scrapes the page, strips out nav, headers, and footers, then cascades through a series of css selectors to isolate the actual job description content before passing it to the model. the prompt returns the same structure every time, so the front end can render it as is.',
+          body: 'the core of tailr is a structured prompt to the claude api that returns a consistent json shape: technical skills, soft skills, required qualifications, nice-to-haves, industry domain, and a bonus: the company name and job title extracted directly from the listing. when a url is provided instead of pasted text, cheerio scrapes the page, strips out nav, headers, and footers, then cascades through a series of css selectors to isolate the actual job description content before passing it to the model. the prompt returns the same structure every time, so the front end can render it as is.',
         },
         {
           number: 3,
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
         {
           number: 4,
           title: 'the pdf and docx approaches',
-          body: 'the resume analyser needed to read files reliably. the first attempt used pdfparser, which couldn\'t read pdfs at all. it just returned nothing. switching to the [claude api](https://anthropic.com)\'s native document support fixed it: pdfs are base64-encoded and sent directly, and the model reads them as-is without any extraction layer. docx files take a different path: [mammoth](https://github.com/mwilliamson/mammoth.js) extracts the raw text, which then gets sent as plain text in the prompt. that way people can upload whichever format they already have.',
+          body: 'the resume analyser needed to read files reliably. the first attempt used pdfparser, which couldn\'t read pdfs at all. it just returned nothing. switching to the claude api\'s native document support fixed it: pdfs are base64-encoded and sent directly, and the model reads them as-is without any extraction layer. docx files take a different path: mammoth extracts the raw text, which then gets sent as plain text in the prompt. that way people can upload whichever format they already have.',
         },
       ],
       decisions: [

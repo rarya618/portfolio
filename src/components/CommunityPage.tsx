@@ -59,7 +59,7 @@ export default function CommunityPage() {
         <p style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: 'var(--fs-meta)', marginBottom: '4rem' }}>
           <span style={{ opacity: 0.65 }}>organiser · designer · host</span>
           <a href="https://gdg.community.dev/gdg-sydney/" target="_blank" rel="noreferrer" className="prose-link" style={{ opacity: 0.7 }}>
-            chapter page ↗
+            chapter page
           </a>
         </p>
 

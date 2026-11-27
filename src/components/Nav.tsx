@@ -48,7 +48,7 @@ export default function Nav() {
           {hashLinks.map(({ label, href }) => (
             <Link key={label} to={href}>{label}</Link>
           ))}
-          <a href={CONTACT.resume} target="_blank" rel="noreferrer">resume ↗</a>
+          <a href={CONTACT.resume} target="_blank" rel="noreferrer">resume</a>
         </div>
 
         <button
@@ -101,7 +101,7 @@ export default function Nav() {
           <Link key={label} to={href} onClick={() => setOpen(false)} style={{ fontSize: '1.5rem', opacity: 0.85, paddingBlock: '0.75rem' }}>{label}</Link>
         ))}
         <a href={CONTACT.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} style={{ fontSize: '1.5rem', opacity: 0.85, paddingBlock: '0.75rem' }}>
-          resume ↗
+          resume
         </a>
       </div>
     </>

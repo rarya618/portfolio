@@ -71,6 +71,16 @@ a {
   text-decoration-color: rgba(224, 221, 215, 1.0);
 }
 
+/* every link that leaves the site says so; the arrow is not read aloud */
+a[target="_blank"]::after {
+  content: "\00a0\2197";
+  content: "\00a0\2197" / "";
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
 ::selection {
   background: var(--fg);
   color: var(--bg);

@@ -106,12 +106,12 @@ export default function ProjectPage() {
             <p style={{ display: 'flex', gap: '1.5rem', marginTop: '1rem', fontSize: 'var(--fs-meta)', opacity: 0.7 }}>
               {project.url && (
                 <a href={project.url} target="_blank" rel="noreferrer" className="prose-link">
-                  view project ↗
+                  view project
                 </a>
               )}
               {project.designUrl && (
                 <a href={project.designUrl} target="_blank" rel="noreferrer" className="prose-link">
-                  view designs ↗
+                  view designs
                 </a>
               )}
             </p>
