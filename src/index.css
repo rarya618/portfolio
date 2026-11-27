@@ -291,11 +291,6 @@ main:focus {
   margin-top: 2.5rem;
 }
 
-/* a row of screens spreads across the column, so phones capped by the window height don't bunch to the left */
-.cs-shots-row {
-  justify-content: space-between;
-}
-
 .cs-entry-head + .cs-shots {
   margin-top: 0;
 }
