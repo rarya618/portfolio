@@ -62,7 +62,11 @@ export default function Work() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {other.map((project) => (
               <p key={project.id} style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75 }}>
-                <Link to={`/project/${project.slug}`} className="prose-link">{project.name.toLowerCase()}</Link>
+                {project.unlinked ? (
+                  project.name.toLowerCase()
+                ) : (
+                  <Link to={`/project/${project.slug}`} className="prose-link">{project.name.toLowerCase()}</Link>
+                )}
                 <span style={{ opacity: 0.75 }}> · {project.tagline}</span>
               </p>
             ))}

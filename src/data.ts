@@ -144,6 +144,7 @@ export const PROJECTS: Project[] = [
   {
     id: 3,
     slug: 'dermanote',
+    unlinked: true,
     name: 'DermaNote',
     tagline: 'an ios app for tracking psoriasis flares over time.',
     description:

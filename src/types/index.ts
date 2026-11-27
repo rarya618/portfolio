@@ -39,6 +39,8 @@ export interface Project {
   description: string;
   /** One line for the "also built" list, used when the project has no case study */
   tagline?: string;
+  /** Too thin for its own page yet: listed on home as plain text, left out of the sitemap */
+  unlinked?: boolean;
   mode: 'Engineering' | 'Design' | 'Design + Engineering';
   tags: string[];
   url?: string;
