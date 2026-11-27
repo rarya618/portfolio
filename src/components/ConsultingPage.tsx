@@ -28,7 +28,17 @@ export default function ConsultingPage() {
           ← back
         </Link>
 
-        <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <h1 style={{
+          fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+          fontWeight: 300,
+          letterSpacing: '-0.03em',
+          lineHeight: 0.95,
+          marginBottom: '1.5rem',
+        }}>
+          consulting
+        </h1>
+
+        <div style={{ marginBottom: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span style={{
             display: 'inline-block',
             width: '5px',
@@ -42,16 +52,6 @@ export default function ConsultingPage() {
             {CONSULTING.availability}
           </span>
         </div>
-
-        <h1 style={{
-          fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
-          fontWeight: 300,
-          letterSpacing: '-0.03em',
-          lineHeight: 0.95,
-          marginBottom: '2.5rem',
-        }}>
-          consulting
-        </h1>
 
         <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '1.5rem' }}>
           {CONSULTING.pitch}
