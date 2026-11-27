@@ -185,10 +185,9 @@ main:focus {
 }
 
 .cs-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 2rem 4rem;
   margin-bottom: 4.5rem;
 }
@@ -297,15 +296,38 @@ main:focus {
   margin-top: 0;
 }
 
-.cs-shots img {
-  display: block;
+.cs-shots figure {
   flex: 0 1 auto;
   min-width: 0;
+}
+
+.cs-shots img {
+  display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: min(80vh, 760px);
   border-radius: 4px;
+}
+
+.cs-shots figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--fs-meta);
+  opacity: 0.7;
+}
+
+/* shown in place of the rail when there is no room beside the log */
+.cs-index-inline {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .cs-decisions {
@@ -324,13 +346,6 @@ main:focus {
 
 .cs-next p {
   max-width: 60ch;
-}
-
-.cs-next h2 {
-  font-size: var(--fs-meta);
-  font-weight: 300;
-  opacity: 0.7;
-  margin-bottom: 1rem;
 }
 
 .cs-next-link {
@@ -389,6 +404,24 @@ main:focus {
   .cs-rail {
     display: none;
   }
+
+  .cs-index-inline {
+    display: block;
+    margin: -3rem 0 5rem;
+  }
+
+  .cs-index-inline ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: var(--fs-meta);
+    line-height: 1.6;
+  }
+
+  .cs-index-inline a {
+    opacity: 0.75;
+  }
 }
 
 @media (max-width: 768px) {
@@ -396,12 +429,43 @@ main:focus {
     margin-bottom: 5rem;
   }
 
-  .cs-shots {
-    gap: 1rem;
+  /* a tighter header on phones so the shipped screens start above the fold */
+  .cs-back {
+    margin-bottom: 2rem;
+  }
+
+  .cs-head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .cs-facts {
+    padding-top: 0;
   }
 
   .cs-shots img {
     max-height: 70vh;
+  }
+
+  /* several phones scroll sideways at full size, the next one cropped by the edge */
+  .cs-shots-row {
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-right: -8vw;
+    padding-right: 8vw;
+    scrollbar-width: none;
+  }
+
+  .cs-shots-row figure {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .cs-shots-row img {
+    max-width: none;
+    height: 70vh;
   }
 
   .cs-decisions {

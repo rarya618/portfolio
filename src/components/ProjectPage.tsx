@@ -45,19 +45,46 @@ function splitEntry(body: string) {
 
 const marker = (n: number) => `[${String(n).padStart(2, '0')}]`;
 
+// several screens become a sideways row on phones so each stays large enough to read
 function Screens({ images, eager = false }: { images: StepImage[]; eager?: boolean }) {
+  const row = images.length > 1;
   return (
-    <div className="cs-shots">
+    <div
+      className={row ? 'cs-shots cs-shots-row' : 'cs-shots'}
+      tabIndex={row ? 0 : undefined}
+      role={row ? 'group' : undefined}
+      aria-label={row ? 'screens' : undefined}
+    >
       {images.map((image, i) => (
-        <img
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          loading={eager ? 'eager' : 'lazy'}
-          fetchPriority={eager && i === 0 ? 'high' : undefined}
-        />
+        <figure key={image.src}>
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchPriority={eager && i === 0 ? 'high' : undefined}
+          />
+          {image.caption && <figcaption>{image.caption}</figcaption>}
+        </figure>
       ))}
     </div>
+  );
+}
+
+type Entry = { id: string; label: string };
+
+function EntryIndex({ entries, active, className }: { entries: Entry[]; active: string; className: string }) {
+  return (
+    <nav className={className} aria-label="case study entries">
+      <ol>
+        {entries.map((entry, i) => (
+          <li key={entry.id}>
+            <a href={`#${entry.id}`} aria-current={active === entry.id ? 'true' : undefined}>
+              <span aria-hidden="true">{String(i).padStart(2, '0')} </span>{entry.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
@@ -122,17 +149,8 @@ export default function ProjectPage() {
         <Link to="/#work" className="cs-back">← all work</Link>
 
         <div className="cs-grid">
-          <nav className="cs-rail" aria-label="case study entries">
-            <ol>
-              {index.map((entry, i) => (
-                <li key={entry.id}>
-                  <a href={`#${entry.id}`} aria-current={active === entry.id ? 'true' : undefined}>
-                    <span aria-hidden="true">{String(i).padStart(2, '0')} </span>{entry.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          {/* the rail and the inline index are the same list; css shows one at a time */}
+          <EntryIndex entries={index} active={active} className="cs-rail" />
 
           <article className="cs-main">
             <header className="cs-head">
@@ -144,15 +162,12 @@ export default function ProjectPage() {
                 <dt>role</dt>
                 <dd>{project.mode.toLowerCase()}</dd>
                 <dt>stack</dt>
-                <dd>
-                  {project.tags.map((tag, i) => {
+                <dd className="cs-links">
+                  {project.tags.map(tag => {
                     const url = TECH_URLS[tag];
-                    return (
-                      <span key={tag}>
-                        {i > 0 && ' · '}
-                        {url ? <a href={url} target="_blank" rel="noreferrer" className="prose-link">{tag.toLowerCase()}</a> : tag.toLowerCase()}
-                      </span>
-                    );
+                    return url
+                      ? <a key={tag} href={url} target="_blank" rel="noreferrer" className="prose-link">{tag.toLowerCase()}</a>
+                      : <span key={tag}>{tag.toLowerCase()}</span>;
                   })}
                 </dd>
                 {(project.url || project.designUrl) && (
@@ -177,6 +192,9 @@ export default function ProjectPage() {
                 {process ? renderWithLinks(process.summary) : project.description}
               </p>
             </section>
+
+            {/* on narrow screens the index follows what shipped, so the work still leads */}
+            <EntryIndex entries={index} active={active} className="cs-index-inline" />
 
             {steps.map(step => {
               const { lead, paragraphs } = splitEntry(step.body);
@@ -219,7 +237,7 @@ export default function ProjectPage() {
             {/* every case study ends by pointing at the next one, then the contact footer */}
             {hasNext && (
               <section className="cs-next" aria-labelledby="next-title">
-                <h2 id="next-title">next case study</h2>
+                <h2 id="next-title" className="visually-hidden">next case study</h2>
                 <Link to={`/project/${next.slug}`} className="cs-next-link">
                   {next.name.toLowerCase()} →
                 </Link>
