@@ -310,14 +310,20 @@ export const TALKS: Talk[] = [
   },
 ];
 
-export const CONSULTING = {
-  pitch: 'i take on contract work for founders and teams who need a senior engineer but aren\'t ready for a full-time hire.',
+export const CONSULTING: {
+  pitch: string;
+  availability: string;
+  forWho: string;
+  services: { label: string; detail: string; proof?: string }[];
+  process: { step: string; title: string; body: string }[];
+} = {
+  pitch: 'i take on contract work for founders and teams who need an engineer but aren\'t ready for a full-time hire.',
   availability: 'currently accepting new clients',
   forWho: 'usually early-stage startups, solo founders and small teams who need to move fast. i can build something from scratch, work in your existing codebase, or just help you make a technical call.',
   services: [
-    { label: 'full-stack web', detail: 'React · TypeScript · Firebase' },
-    { label: 'iOS development', detail: 'SwiftUI · MusicKit · App Store' },
-    { label: 'firebase / backend', detail: 'auth · realtime DB · cloud functions' },
+    { label: 'full-stack web', detail: 'React · TypeScript · Firebase', proof: 'devfest-sydney' },
+    { label: 'iOS development', detail: 'SwiftUI · MusicKit · App Store', proof: 'tracksense' },
+    { label: 'firebase / backend', detail: 'auth · realtime DB · cloud functions', proof: 'checkpad' },
     { label: 'technical advisory', detail: 'stack choices · architecture · code review' },
   ],
   process: [

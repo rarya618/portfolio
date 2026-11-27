@@ -1,7 +1,10 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { CONSULTING, CONTACT } from '../data';
+import { CONSULTING, CONTACT, PROJECTS } from '../data';
 import Nav from './Nav';
+
+// the case study that shows each service in practice
+const proof = (slug?: string) => PROJECTS.find(p => p.slug === slug)?.name.toLowerCase();
 
 export default function ConsultingPage() {
   return (
@@ -19,7 +22,7 @@ export default function ConsultingPage() {
 
       <section style={{ padding: '8vmin 8vw', maxWidth: '900px' }}>
         <Link
-          to="/"
+          to="/#contact"
           style={{ fontSize: '0.6875rem', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
         >
           ← back
@@ -78,6 +81,11 @@ export default function ConsultingPage() {
               <p style={{ fontSize: '0.6875rem', opacity: 0.45, letterSpacing: '0.01em' }}>
                 {service.detail}
               </p>
+              {proof(service.proof) && (
+                <p style={{ fontSize: '0.6875rem', opacity: 0.8, marginTop: '0.625rem' }}>
+                  see <Link to={`/project/${service.proof}`} className="prose-link">{proof(service.proof)}</Link>
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -116,7 +124,7 @@ export default function ConsultingPage() {
         </p>
 
         <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: '8rem' }}>
-          my <Link to="/#work" className="prose-link">projects</Link> are the best example of what i build: web apps, native ios apps, and the backends behind them.
+          each service above links to a project where i did that work. the rest are on the <Link to="/#work" className="prose-link">home page</Link>.
         </p>
 
         {/* CTA */}
