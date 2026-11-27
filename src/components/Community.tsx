@@ -7,7 +7,7 @@ export default function Community() {
         <span aria-hidden="true">## </span>community & speaking
       </h2>
 
-      <div style={{ display: 'flex', gap: '2rem' }}>
+      <div className="index-row">
         <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>[01]</span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.5rem' }}>
@@ -26,7 +26,7 @@ export default function Community() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '2rem', marginTop: '3rem' }}>
+      <div className="index-row" style={{ marginTop: '3rem' }}>
         <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>[02]</span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.5rem' }}>

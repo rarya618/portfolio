@@ -2,12 +2,8 @@ export default function Hero() {
   return (
     <section
       style={{
-        padding: '0 8vw',
-        // Fill the screen below the sticky nav so the content centres in what's visible
-        minHeight: 'calc(100svh - var(--nav-h))',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
+        // sized to its content so the first project shows on the first screen
+        padding: '16vmin 8vw 4vmin',
       }}
     >
       <h1

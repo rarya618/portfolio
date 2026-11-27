@@ -117,7 +117,9 @@ main:focus {
   gap: 6vw;
 }
 
-.work-row {
+/* an [nn] marker in a gutter beside its content; on phones the marker sits above instead */
+.index-row {
+  display: flex;
   gap: 2rem;
 }
 
@@ -181,8 +183,9 @@ main:focus {
     gap: 2.5rem;
   }
 
-  .work-row {
-    gap: 1rem;
+  .index-row {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 }
 

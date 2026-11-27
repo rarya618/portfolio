@@ -47,7 +47,7 @@ export default function SpeakingPage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
           {TALKS.map((talk, i) => (
-            <div key={talk.id} style={{ display: 'flex', gap: '2rem' }}>
+            <div key={talk.id} className="index-row">
               <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                 [{String(i + 1).padStart(2, '0')}]
               </span>

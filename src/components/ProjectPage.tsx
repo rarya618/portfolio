@@ -139,7 +139,7 @@ export default function ProjectPage() {
             <div className="process-layout" style={{ marginBottom: '5rem' }}>
               <div className="process-steps">
                 {process.steps.map(step => (
-                  <div key={step.number} style={{ display: 'flex', gap: '2rem' }}>
+                  <div key={step.number} className="index-row">
                     <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                       [{String(step.number).padStart(2, '0')}]
                     </span>

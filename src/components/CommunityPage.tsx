@@ -79,7 +79,7 @@ export default function CommunityPage() {
             const hasEmbeds = event.assets.presentation || event.assets.video;
 
             return (
-              <div key={event.id} style={{ display: 'flex', gap: '2rem' }}>
+              <div key={event.id} className="index-row">
                 <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                   [{String(i + 1).padStart(2, '0')}]
                 </span>

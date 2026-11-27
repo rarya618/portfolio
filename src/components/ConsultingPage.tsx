@@ -97,7 +97,7 @@ export default function ConsultingPage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem', marginBottom: '6rem' }}>
           {CONSULTING.process.map((item) => (
-            <div key={item.step} style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start' }}>
+            <div key={item.step} className="index-row">
               <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                 [{item.step}]
               </span>
