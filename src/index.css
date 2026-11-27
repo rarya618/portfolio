@@ -133,44 +133,227 @@ main:focus {
   gap: 2rem;
 }
 
-.process-layout {
+/* case study: a sticky entry index beside the log */
+.cs {
+  padding: 4vmin 8vw 8vmin;
+  max-width: 1440px;
+}
+
+.cs-back {
+  display: inline-block;
+  margin-bottom: 3rem;
+  font-size: var(--fs-meta);
+  opacity: 0.7;
+}
+
+.cs-grid {
   display: grid;
-  /* step number, gap and a 30rem paragraph, then the images */
-  grid-template-columns: minmax(0, 34.5rem) minmax(0, 1fr);
-  column-gap: 2.5rem;
-  row-gap: 3rem;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  column-gap: 3rem;
 }
 
-.process-step {
-  grid-column: 1;
-}
-
-/* each image spans from its own step to the next step with an image and pins
-   inside that span. size containment stops the image stretching the rows, so it
-   shrinks to fit the span instead; the minimum keeps phone screens readable when
-   a step is short, at the cost of a little space under that step */
-.step-image-slot {
-  grid-column: 2;
-  contain: size;
-  min-height: 22rem;
-}
-
-/* tall phone screens are capped so they fit on screen; wide ones fill the column */
-.step-image,
-.step-image-inline {
-  max-width: 100%;
-  max-height: 60vh;
-}
-
-.step-image {
-  display: block;
-  max-height: min(60vh, 100%);
+.cs-rail {
   position: sticky;
   top: calc(var(--nav-h) + 2rem);
+  align-self: start;
+  padding-top: 1.5rem;
 }
 
-.step-image-inline {
-  display: none;
+.cs-rail ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+}
+
+.cs-rail a {
+  display: block;
+  opacity: 0.65;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-rail a:hover {
+  opacity: 1;
+}
+
+.cs-rail a[aria-current] {
+  opacity: 1;
+  font-weight: 400;
+  transform: translateX(0.375rem);
+}
+
+.cs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  margin-bottom: 4.5rem;
+}
+
+.cs-head h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.cs-pitch {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  opacity: 0.9;
+}
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  max-width: 24rem;
+  padding-top: 1.25rem;
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+
+.cs-facts dt {
+  opacity: 0.65;
+}
+
+.cs-facts dd {
+  opacity: 0.9;
+}
+
+.cs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.cs-entry {
+  margin-bottom: 7rem;
+}
+
+.cs-entry-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.cs-entry-head > span {
+  font-size: var(--fs-meta);
+  opacity: 0.7;
+}
+
+.cs-entry-head h2 {
+  font-size: var(--fs-lead);
+  font-weight: 400;
+}
+
+.cs-text {
+  max-width: 62ch;
+}
+
+.cs-text p,
+.cs-decisions p,
+.cs-next p {
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  opacity: 0.9;
+}
+
+.cs-text p + p {
+  margin-top: 1rem;
+}
+
+.cs-text .cs-lead,
+.cs-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  opacity: 1;
+}
+
+.cs-text .cs-lead {
+  margin-bottom: 1.25rem;
+}
+
+.cs-summary {
+  max-width: 60ch;
+  margin-top: 2.5rem;
+}
+
+/* screens run full width at the step they belong to; phones sit side by side and shrink together */
+.cs-shots {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.cs-entry-head + .cs-shots {
+  margin-top: 0;
+}
+
+.cs-shots img {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(80vh, 760px);
+  border-radius: 4px;
+}
+
+.cs-decisions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  max-width: 62rem;
+}
+
+.cs-decisions .cs-choice {
+  font-weight: 400;
+  opacity: 1;
+  margin-bottom: 0.25rem;
+}
+
+.cs-next p {
+  max-width: 60ch;
+}
+
+.cs-next h2 {
+  font-size: var(--fs-meta);
+  font-weight: 300;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.cs-next-link {
+  display: inline-block;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  text-decoration-color: rgba(224, 221, 215, 0);
+  transition: text-decoration-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-next-link:hover {
+  text-decoration-color: rgba(224, 221, 215, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-rail a {
+    transition: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -197,19 +380,31 @@ main:focus {
   }
 }
 
-/* case-study images move under each step before the columns get too narrow */
+/* the entry index needs room beside the log; below this it goes and the log runs alone */
 @media (max-width: 1024px) {
-  .process-layout {
+  .cs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .step-image-slot {
+  .cs-rail {
     display: none;
   }
+}
 
-  .step-image-inline {
-    display: block;
-    max-width: min(100%, 640px);
-    margin-top: 1.25rem;
+@media (max-width: 768px) {
+  .cs-entry {
+    margin-bottom: 5rem;
+  }
+
+  .cs-shots {
+    gap: 1rem;
+  }
+
+  .cs-shots img {
+    max-height: 70vh;
+  }
+
+  .cs-decisions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

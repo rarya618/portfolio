@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { PROJECTS, TECH_URLS } from '../data';
+import type { StepImage } from '../types';
 import Nav from './Nav';
 import Footer from './Footer';
 import NotFound from './NotFound';
@@ -27,28 +29,79 @@ function renderWithLinks(text: string) {
   return result;
 }
 
+const sentences = (text: string) => text.split(/(?<=[.!?])\s+/);
+const firstSentence = (text: string) => sentences(text)[0];
+
+// an entry opens with its first sentence at lead size; a long remainder splits
+// into two paragraphs at the sentence nearest its middle
+function splitEntry(body: string) {
+  const [lead, ...rest] = sentences(body);
+  const remainder = rest.join(' ');
+  if (remainder.length < 420) return { lead, paragraphs: remainder ? [remainder] : [] };
+  let length = 0;
+  const cut = rest.findIndex(s => (length += s.length + 1) >= remainder.length / 2) + 1;
+  return { lead, paragraphs: [rest.slice(0, cut).join(' '), rest.slice(cut).join(' ')] };
+}
+
+const marker = (n: number) => `[${String(n).padStart(2, '0')}]`;
+
+function Screens({ images, eager = false }: { images: StepImage[]; eager?: boolean }) {
+  return (
+    <div className="cs-shots">
+      {images.map((image, i) => (
+        <img
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager && i === 0 ? 'high' : undefined}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function ProjectPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = PROJECTS.find(p => p.slug === slug);
+  // which entry the rail marks, keyed to the page so a new case study starts at the top
+  const [reading, setReading] = useState({ slug, id: 'overview' });
+  const active = reading.slug === slug ? reading.id : 'overview';
+
+  // the rail marks whichever entry is crossing the upper third of the screen
+  useEffect(() => {
+    const entries = document.querySelectorAll<HTMLElement>('.cs-entry');
+    const observer = new IntersectionObserver(
+      records => {
+        const hit = records.find(r => r.isIntersecting);
+        if (hit) setReading({ slug, id: hit.target.id });
+      },
+      { rootMargin: '-30% 0px -65% 0px' },
+    );
+    entries.forEach(e => observer.observe(e));
+    return () => observer.disconnect();
+  }, [slug]);
 
   if (!project) return <NotFound />;
 
   const { process } = project;
+  const steps = process?.steps ?? [];
+  const shipped = process?.shipped ?? [];
+  const decisions = process?.decisions ?? [];
 
   const position = caseStudies.findIndex(p => p.slug === project.slug);
   const next = caseStudies[(position + 1) % caseStudies.length];
+  const hasNext = next && next.slug !== project.slug;
 
-  // each image runs from its step's row to the row of the next step with an image
-  const steps = process?.steps ?? [];
-  const imageRows = steps.flatMap((step, i) => (step.image ? [i + 1] : []));
-  const stepImages = steps.flatMap((step, i) => {
-    if (!step.image) return [];
-    const end = imageRows.find(row => row > i + 1) ?? steps.length + 1;
-    return [{ ...step.image, rows: `${i + 1} / ${end}` }];
-  });
+  const overviewLabel = shipped.length > 0 ? 'what shipped' : 'overview';
+  const index = [
+    { id: 'overview', label: overviewLabel },
+    ...steps.map(step => ({ id: `step-${step.number}`, label: step.title })),
+    ...(decisions.length > 0 ? [{ id: 'decisions', label: 'decisions' }] : []),
+  ];
 
   const pageTitle = `${project.name} · Russal Arya`;
-  const pageDesc = project.process?.summary.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') ?? project.description;
+  const pageDesc = process?.summary.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') ?? project.description;
   const pageUrl = `https://russal.dev/project/${project.slug}`;
 
   return (
@@ -65,155 +118,117 @@ export default function ProjectPage() {
         <meta name="twitter:description" content={pageDesc} />
       </Helmet>
       <Nav />
-      <section style={{ padding: '8vmin 8vw', maxWidth: '1440px' }}>
+      <div className="cs">
+        <Link to="/#work" className="cs-back">← all work</Link>
 
-        <Link
-          to="/#work"
-          style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
-        >
-          ← back
-        </Link>
+        <div className="cs-grid">
+          <nav className="cs-rail" aria-label="case study entries">
+            <ol>
+              {index.map((entry, i) => (
+                <li key={entry.id}>
+                  <a href={`#${entry.id}`} aria-current={active === entry.id ? 'true' : undefined}>
+                    <span aria-hidden="true">{String(i).padStart(2, '0')} </span>{entry.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-        {/* header */}
-        <h1 style={{
-          fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
-          fontWeight: 300,
-          letterSpacing: '-0.03em',
-          lineHeight: 0.95,
-          opacity: 1,
-          marginBottom: '2rem',
-        }}>
-          {project.name}
-        </h1>
+          <article className="cs-main">
+            <header className="cs-head">
+              <div>
+                <h1>{project.name}</h1>
+                <p className="cs-pitch">{firstSentence(project.description)}</p>
+              </div>
+              <dl className="cs-facts">
+                <dt>role</dt>
+                <dd>{project.mode.toLowerCase()}</dd>
+                <dt>stack</dt>
+                <dd>
+                  {project.tags.map((tag, i) => {
+                    const url = TECH_URLS[tag];
+                    return (
+                      <span key={tag}>
+                        {i > 0 && ' · '}
+                        {url ? <a href={url} target="_blank" rel="noreferrer" className="prose-link">{tag.toLowerCase()}</a> : tag.toLowerCase()}
+                      </span>
+                    );
+                  })}
+                </dd>
+                {(project.url || project.designUrl) && (
+                  <>
+                    <dt>links</dt>
+                    <dd className="cs-links">
+                      {project.url && <a href={project.url} target="_blank" rel="noreferrer" className="prose-link">view project</a>}
+                      {project.designUrl && <a href={project.designUrl} target="_blank" rel="noreferrer" className="prose-link">view designs</a>}
+                    </dd>
+                  </>
+                )}
+              </dl>
+            </header>
 
-        <div style={{ marginBottom: '4rem' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem', flexWrap: 'wrap' }}>
-            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65 }}>
-              {project.mode.toLowerCase()}
-            </p>
-            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.75 }}>
-              {project.tags.map((tag, i) => {
-                const url = TECH_URLS[tag];
-                return (
-                  <span key={tag}>
-                    {i > 0 && ' · '}
-                    {url ? (
-                      <a href={url} target="_blank" rel="noreferrer" className="prose-link">
-                        {tag.toLowerCase()}
-                      </a>
-                    ) : (
-                      tag.toLowerCase()
-                    )}
-                  </span>
-                );
-              })}
-            </p>
-          </div>
-          {(project.url || project.designUrl) && (
-            <p style={{ display: 'flex', gap: '1.5rem', marginTop: '1rem', fontSize: 'var(--fs-meta)', opacity: 0.7 }}>
-              {project.url && (
-                <a href={project.url} target="_blank" rel="noreferrer" className="prose-link">
-                  view project
-                </a>
-              )}
-              {project.designUrl && (
-                <a href={project.designUrl} target="_blank" rel="noreferrer" className="prose-link">
-                  view designs
-                </a>
-              )}
-            </p>
-          )}
-        </div>
+            <section id="overview" className="cs-entry" aria-labelledby="overview-title">
+              <div className="cs-entry-head">
+                <span aria-hidden="true">{marker(0)}</span>
+                <h2 id="overview-title">{overviewLabel}</h2>
+              </div>
+              {shipped.length > 0 && <Screens images={shipped} eager />}
+              <p className="cs-lead cs-summary">
+                {process ? renderWithLinks(process.summary) : project.description}
+              </p>
+            </section>
 
-        {/* summary */}
-        {process ? (
-          <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
-            {renderWithLinks(process.summary)}
-          </p>
-        ) : (
-          <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
-            {project.description}
-          </p>
-        )}
-
-        {process && (
-          <>
-            {/* process steps */}
-            <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
-              <span aria-hidden="true">## </span>process
-            </h2>
-
-            <div className="process-layout" style={{ marginBottom: '5rem' }}>
-              {process.steps.map((step, i) => (
-                <div key={step.number} className="index-row process-step" style={{ gridRow: i + 1 }}>
-                  <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
-                    [{String(step.number).padStart(2, '0')}]
-                  </span>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.625rem' }}>
-                      {step.title}
-                    </h3>
-                    <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch' }}>
-                      {renderWithLinks(step.body)}
-                    </p>
-                    {/* on narrow screens the image sits under its own step instead */}
-                    {step.image && (
-                      <img
-                        className="step-image-inline"
-                        src={step.image.src}
-                        alt={step.image.alt}
-                        loading="lazy"
-                        style={{ borderRadius: '4px' }}
-                      />
-                    )}
+            {steps.map(step => {
+              const { lead, paragraphs } = splitEntry(step.body);
+              const id = `step-${step.number}`;
+              return (
+                <section key={id} id={id} className="cs-entry" aria-labelledby={`${id}-title`}>
+                  <div className="cs-entry-head">
+                    <span aria-hidden="true">{marker(step.number)}</span>
+                    <h2 id={`${id}-title`}>{step.title}</h2>
                   </div>
-                </div>
-              ))}
+                  <div className="cs-text">
+                    <p className="cs-lead">{renderWithLinks(lead)}</p>
+                    {paragraphs.map((p, i) => <p key={i}>{renderWithLinks(p)}</p>)}
+                  </div>
+                  {step.image && <Screens images={[step.image]} />}
+                </section>
+              );
+            })}
 
-              {stepImages.map(image => (
-                <div key={image.src} className="step-image-slot" style={{ gridRow: image.rows }}>
-                  <img
-                    className="step-image"
-                    src={image.src}
-                    alt={image.alt}
-                    loading="lazy"
-                    style={{ borderRadius: '4px' }}
-                  />
+            {decisions.length > 0 && (
+              <section id="decisions" className="cs-entry" aria-labelledby="decisions-title">
+                <div className="cs-entry-head">
+                  <span aria-hidden="true">{marker(steps.length + 1)}</span>
+                  <h2 id="decisions-title">decisions</h2>
                 </div>
-              ))}
-            </div>
-
-            {/* decisions */}
-            {process.decisions && process.decisions.length > 0 && (
-              <>
-                <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2rem' }}>
-                  <span aria-hidden="true">## </span>decisions
-                </h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  {process.decisions.map((d, i) => (
-                    <p key={i} style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.85, maxWidth: '60ch' }}>
-                      {renderWithLinks(d)}
-                    </p>
-                  ))}
-                </div>
-              </>
+                <ol className="cs-decisions">
+                  {decisions.map((d, i) => {
+                    const [choice, ...why] = sentences(d);
+                    return (
+                      <li key={i}>
+                        <p className="cs-choice">{renderWithLinks(choice)}</p>
+                        {why.length > 0 && <p>{renderWithLinks(why.join(' '))}</p>}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
             )}
-          </>
-        )}
 
-        {/* every case study ends by pointing at the next one, then the contact footer */}
-        {next && next.slug !== project.slug && (
-          <div style={{ marginTop: '6rem' }}>
-            <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1.5rem' }}>
-              <span aria-hidden="true">## </span>next
-            </h2>
-            <Link to={`/project/${next.slug}`} className="prose-link" style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, letterSpacing: '-0.01em' }}>
-              {next.name.toLowerCase()} →
-            </Link>
-          </div>
-        )}
-
-      </section>
+            {/* every case study ends by pointing at the next one, then the contact footer */}
+            {hasNext && (
+              <section className="cs-next" aria-labelledby="next-title">
+                <h2 id="next-title">next case study</h2>
+                <Link to={`/project/${next.slug}`} className="cs-next-link">
+                  {next.name.toLowerCase()} →
+                </Link>
+                <p>{firstSentence(next.description)}</p>
+              </section>
+            )}
+          </article>
+        </div>
+      </div>
       <Footer />
     </main>
   );
