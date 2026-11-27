@@ -18,7 +18,7 @@ function Bio() {
         running its australian operations from sydney.
       </p>
       <p>
-        i was born in russia and still speak some russian.
+        i was born in russia, grew up in india, and moved to sydney in 2019. i still speak some russian.
       </p>
     </div>
   );
