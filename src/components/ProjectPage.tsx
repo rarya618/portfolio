@@ -38,7 +38,14 @@ export default function ProjectPage() {
   const position = caseStudies.findIndex(p => p.slug === project.slug);
   const next = caseStudies[(position + 1) % caseStudies.length];
 
-  const stepImages = process?.steps.flatMap(step => (step.image ? [step.image] : [])) ?? [];
+  // each image runs from its step's row to the row of the next step with an image
+  const steps = process?.steps ?? [];
+  const imageRows = steps.flatMap((step, i) => (step.image ? [i + 1] : []));
+  const stepImages = steps.flatMap((step, i) => {
+    if (!step.image) return [];
+    const end = imageRows.find(row => row > i + 1) ?? steps.length + 1;
+    return [{ ...step.image, rows: `${i + 1} / ${end}` }];
+  });
 
   const pageTitle = `${project.name} · Russal Arya`;
   const pageDesc = project.process?.summary.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') ?? project.description;
@@ -137,50 +144,43 @@ export default function ProjectPage() {
             </h2>
 
             <div className="process-layout" style={{ marginBottom: '5rem' }}>
-              <div className="process-steps">
-                {process.steps.map(step => (
-                  <div key={step.number} className="index-row">
-                    <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
-                      [{String(step.number).padStart(2, '0')}]
-                    </span>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.625rem' }}>
-                        {step.title}
-                      </h3>
-                      <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch' }}>
-                        {renderWithLinks(step.body)}
-                      </p>
-                      {/* on narrow screens the image sits under its own step instead */}
-                      {step.image && (
-                        <img
-                          className="step-image-inline"
-                          src={step.image.src}
-                          alt={step.image.alt}
-                          loading="lazy"
-                          style={{ borderRadius: '4px' }}
-                        />
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* images share the height of the steps equally, each pinning within its share, so they add no space */}
-              {stepImages.length > 0 && (
-                <div className="step-image-col">
-                  {stepImages.map(image => (
-                    <div key={image.src} className="step-image-slot">
+              {process.steps.map((step, i) => (
+                <div key={step.number} className="index-row process-step" style={{ gridRow: i + 1 }}>
+                  <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+                    [{String(step.number).padStart(2, '0')}]
+                  </span>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.625rem' }}>
+                      {step.title}
+                    </h3>
+                    <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch' }}>
+                      {renderWithLinks(step.body)}
+                    </p>
+                    {/* on narrow screens the image sits under its own step instead */}
+                    {step.image && (
                       <img
-                        className="step-image"
-                        src={image.src}
-                        alt={image.alt}
+                        className="step-image-inline"
+                        src={step.image.src}
+                        alt={step.image.alt}
                         loading="lazy"
                         style={{ borderRadius: '4px' }}
                       />
-                    </div>
-                  ))}
+                    )}
+                  </div>
                 </div>
-              )}
+              ))}
+
+              {stepImages.map(image => (
+                <div key={image.src} className="step-image-slot" style={{ gridRow: image.rows }}>
+                  <img
+                    className="step-image"
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    style={{ borderRadius: '4px' }}
+                  />
+                </div>
+              ))}
             </div>
 
             {/* decisions */}

@@ -134,28 +134,25 @@ main:focus {
 }
 
 .process-layout {
-  display: flex;
-  gap: 2.5rem;
+  display: grid;
+  /* step number, gap and a 30rem paragraph, then the images */
+  grid-template-columns: minmax(0, 34.5rem) minmax(0, 1fr);
+  column-gap: 2.5rem;
+  row-gap: 3rem;
 }
 
-/* step number, gap and a 30rem paragraph */
-.process-steps {
-  flex: 0 1 34.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+.process-step {
+  grid-column: 1;
 }
 
-.step-image-col {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
+/* each image spans from its own step to the next step with an image and pins
+   inside that span. size containment stops the image stretching the rows, so it
+   shrinks to fit the span instead; the minimum keeps phone screens readable when
+   a step is short, at the cost of a little space under that step */
 .step-image-slot {
-  flex: 1 1 0;
+  grid-column: 2;
+  contain: size;
+  min-height: 22rem;
 }
 
 /* tall phone screens are capped so they fit on screen; wide ones fill the column */
@@ -167,6 +164,7 @@ main:focus {
 
 .step-image {
   display: block;
+  max-height: min(60vh, 100%);
   position: sticky;
   top: calc(var(--nav-h) + 2rem);
 }
@@ -201,7 +199,11 @@ main:focus {
 
 /* case-study images move under each step before the columns get too narrow */
 @media (max-width: 1024px) {
-  .step-image-col {
+  .process-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step-image-slot {
     display: none;
   }
 
