@@ -40,11 +40,11 @@ export default function Nav() {
           padding: '0 8vw',
         }}
       >
-        <Link to="/" style={{ fontSize: '0.8125rem', opacity: 1 }}>
+        <Link to="/" style={{ fontSize: 'var(--fs-body)', opacity: 1 }}>
           russal arya
         </Link>
 
-        <div className="nav-links" style={{ gap: '2rem', alignItems: 'center', fontSize: '0.75rem', opacity: 0.8 }}>
+        <div className="nav-links" style={{ gap: '2rem', alignItems: 'center', fontSize: 'var(--fs-meta)', opacity: 0.8 }}>
           {hashLinks.map(({ label, href }) => (
             <Link key={label} to={href}>{label}</Link>
           ))}

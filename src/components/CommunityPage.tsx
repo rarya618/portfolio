@@ -40,7 +40,7 @@ export default function CommunityPage() {
       <section style={{ padding: '8vmin 8vw', maxWidth: '900px' }}>
         <Link
           to="/#community"
-          style={{ fontSize: '0.6875rem', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
+          style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
         >
           ← back
         </Link>
@@ -56,20 +56,20 @@ export default function CommunityPage() {
           gdg sydney
         </h1>
 
-        <p style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.6875rem', marginBottom: '4rem' }}>
+        <p style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: 'var(--fs-meta)', marginBottom: '4rem' }}>
           <span style={{ opacity: 0.65 }}>organiser · designer · host</span>
           <a href="https://gdg.community.dev/gdg-sydney/" target="_blank" rel="noreferrer" className="prose-link" style={{ opacity: 0.7 }}>
             chapter page ↗
           </a>
         </p>
 
-        <p style={{ fontSize: '0.9375rem', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
+        <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
           organiser for gdg sydney, a community of 2,000+ developers. i host workshops and handle the relationship between gdg sydney and google. for my own events i design everything from scratch: banners, thumbnails, presentations and display videos. i also built the{' '}
           <Link to="/project/gdg-sydney-website" className="prose-link">chapter's website</Link> and the{' '}
           <Link to="/project/devfest-sydney" className="prose-link">devfest sydney</Link> site we ran our conference on.
         </p>
 
-        <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '3rem' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>
           ## events
         </p>
 
@@ -80,22 +80,22 @@ export default function CommunityPage() {
 
             return (
               <div key={event.id} style={{ display: 'flex', gap: '2rem' }}>
-                <span style={{ fontSize: '0.75rem', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+                <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                   [{String(i + 1).padStart(2, '0')}]
                 </span>
 
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-                    <p style={{ fontSize: '0.9375rem', opacity: 0.95 }}>{event.title}</p>
+                    <p style={{ fontSize: 'var(--fs-lead)', fontWeight: 400 }}>{event.title}</p>
                     {event.status === 'rescheduled' && (
-                      <span style={{ fontSize: '0.6875rem', opacity: 0.6 }}>rescheduled</span>
+                      <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.65 }}>rescheduled</span>
                     )}
                     {event.role && (
-                      <span style={{ fontSize: '0.6875rem', opacity: 0.6 }}>+ {event.role}</span>
+                      <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.65 }}>+ {event.role}</span>
                     )}
                   </div>
 
-                  <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: hasImages || hasEmbeds ? '2rem' : 0 }}>
+                  <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: hasImages || hasEmbeds ? '2rem' : 0 }}>
                     {renderWithLinks(event.description)}
                   </p>
 
@@ -104,7 +104,7 @@ export default function CommunityPage() {
                     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: hasEmbeds ? '2rem' : 0 }}>
                       {event.assets.banner && (
                         <div style={{ flex: '2 1 300px' }}>
-                          <p style={{ fontSize: '0.6875rem', opacity: 0.7, marginBottom: '0.625rem' }}>banner</p>
+                          <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, marginBottom: '0.625rem' }}>banner</p>
                           <img
                             src={event.assets.banner}
                             alt={`${event.title} banner`}
@@ -115,7 +115,7 @@ export default function CommunityPage() {
                       )}
                       {event.assets.thumbnail && (
                         <div style={{ flex: '1 1 160px' }}>
-                          <p style={{ fontSize: '0.6875rem', opacity: 0.7, marginBottom: '0.625rem' }}>thumbnail</p>
+                          <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, marginBottom: '0.625rem' }}>thumbnail</p>
                           <img
                             src={event.assets.thumbnail}
                             alt={`${event.title} thumbnail`}
@@ -130,7 +130,7 @@ export default function CommunityPage() {
                   {/* presentation embed */}
                   {event.assets.presentation && (
                     <div style={{ marginBottom: event.assets.video ? '2rem' : 0 }}>
-                      <p style={{ fontSize: '0.6875rem', opacity: 0.7, marginBottom: '0.625rem' }}>presentation</p>
+                      <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, marginBottom: '0.625rem' }}>presentation</p>
                       <div style={{ position: 'relative', width: '100%', maxWidth: '640px', paddingTop: '56.25%' }}>
                         <iframe
                           src={event.assets.presentation}
@@ -146,7 +146,7 @@ export default function CommunityPage() {
                   {/* display video embed */}
                   {event.assets.video && (
                     <div>
-                      <p style={{ fontSize: '0.6875rem', opacity: 0.7, marginBottom: '0.625rem' }}>display video</p>
+                      <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, marginBottom: '0.625rem' }}>display video</p>
                       <div style={{ position: 'relative', width: '100%', maxWidth: '640px', paddingTop: '56.25%' }}>
                         <iframe
                           src={event.assets.video}

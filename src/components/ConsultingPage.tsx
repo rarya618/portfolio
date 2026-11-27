@@ -23,7 +23,7 @@ export default function ConsultingPage() {
       <section style={{ padding: '8vmin 8vw', maxWidth: '900px' }}>
         <Link
           to="/#contact"
-          style={{ fontSize: '0.6875rem', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
+          style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
         >
           ← back
         </Link>
@@ -35,10 +35,10 @@ export default function ConsultingPage() {
             height: '5px',
             borderRadius: '50%',
             background: 'var(--fg)',
-            opacity: 0.55,
+            opacity: 0.65,
             flexShrink: 0,
           }} />
-          <span style={{ fontSize: '0.6875rem', opacity: 0.55, letterSpacing: '0.01em' }}>
+          <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.65, letterSpacing: '0.01em' }}>
             {CONSULTING.availability}
           </span>
         </div>
@@ -53,16 +53,16 @@ export default function ConsultingPage() {
           consulting
         </h1>
 
-        <p style={{ fontSize: '0.9375rem', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '1.5rem' }}>
+        <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '1.5rem' }}>
           {CONSULTING.pitch}
         </p>
 
-        <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.55, maxWidth: '60ch', marginBottom: '6rem' }}>
+        <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.65, maxWidth: '60ch', marginBottom: '6rem' }}>
           {CONSULTING.forWho}
         </p>
 
         {/* Services */}
-        <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2.5rem' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
           ## services
         </p>
 
@@ -75,14 +75,14 @@ export default function ConsultingPage() {
         }}>
           {CONSULTING.services.map((service) => (
             <div key={service.label}>
-              <p style={{ fontSize: '0.8125rem', opacity: 1, marginBottom: '0.375rem' }}>
+              <p style={{ fontSize: 'var(--fs-body)', fontWeight: 400, marginBottom: '0.375rem' }}>
                 {service.label}
               </p>
-              <p style={{ fontSize: '0.6875rem', opacity: 0.45, letterSpacing: '0.01em' }}>
+              <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65, letterSpacing: '0.01em' }}>
                 {service.detail}
               </p>
               {proof(service.proof) && (
-                <p style={{ fontSize: '0.6875rem', opacity: 0.8, marginTop: '0.625rem' }}>
+                <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginTop: '0.625rem' }}>
                   see <Link to={`/project/${service.proof}`} className="prose-link">{proof(service.proof)}</Link>
                 </p>
               )}
@@ -91,44 +91,35 @@ export default function ConsultingPage() {
         </div>
 
         {/* Process */}
-        <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2.5rem' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
           ## how it works
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2.75rem', marginBottom: '6rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem', marginBottom: '6rem' }}>
           {CONSULTING.process.map((item) => (
-            <div key={item.step} style={{ display: 'flex', gap: '2.5rem', alignItems: 'flex-start' }}>
-              <span style={{
-                fontSize: 'clamp(1.25rem, 2vw, 1.75rem)',
-                fontWeight: 300,
-                letterSpacing: '-0.02em',
-                opacity: 0.15,
-                flexShrink: 0,
-                lineHeight: 1,
-                paddingTop: '0.1rem',
-                minWidth: '2ch',
-              }}>
-                {item.step}
+            <div key={item.step} style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start' }}>
+              <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+                [{item.step}]
               </span>
               <div>
-                <p style={{ fontSize: '0.8125rem', opacity: 1, marginBottom: '0.4rem' }}>{item.title}</p>
-                <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.6, maxWidth: '52ch' }}>{item.body}</p>
+                <p style={{ fontSize: 'var(--fs-body)', fontWeight: 400, marginBottom: '0.4rem' }}>{item.title}</p>
+                <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.65, maxWidth: '52ch' }}>{item.body}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Past work */}
-        <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2.5rem' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
           ## past work
         </p>
 
-        <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: '8rem' }}>
+        <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: '8rem' }}>
           each service above links to a project where i did that work. the rest are on the <Link to="/#work" className="prose-link">home page</Link>.
         </p>
 
         {/* CTA */}
-        <p style={{ fontSize: '0.6875rem', opacity: 0.45, marginBottom: '1.25rem', letterSpacing: '0.01em' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65, marginBottom: '1.25rem', letterSpacing: '0.01em' }}>
           want to work together?
         </p>
 
@@ -149,7 +140,7 @@ export default function ConsultingPage() {
           {CONTACT.email}
         </a>
 
-        <p style={{ fontSize: '0.6875rem', opacity: 0.35 }}>or just say hello</p>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65 }}>or just say hello</p>
       </section>
     </main>
   );

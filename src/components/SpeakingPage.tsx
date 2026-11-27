@@ -21,7 +21,7 @@ export default function SpeakingPage() {
       <section style={{ padding: '8vmin 8vw', maxWidth: '900px' }}>
         <Link
           to="/#community"
-          style={{ fontSize: '0.6875rem', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
+          style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
         >
           ← back
         </Link>
@@ -37,34 +37,34 @@ export default function SpeakingPage() {
           speaking
         </h1>
 
-        <p style={{ fontSize: '0.9375rem', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
+        <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
           talks i've given, with the slides, code and demos where i have them.
         </p>
 
-        <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '3rem' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>
           ## talks
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
           {TALKS.map((talk, i) => (
             <div key={talk.id} style={{ display: 'flex', gap: '2rem' }}>
-              <span style={{ fontSize: '0.75rem', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+              <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                 [{String(i + 1).padStart(2, '0')}]
               </span>
 
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: '0.9375rem', opacity: 0.95, marginBottom: '0.5rem' }}>{talk.title}</p>
+                <p style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.5rem' }}>{talk.title}</p>
 
-                <p style={{ fontSize: '0.6875rem', opacity: 0.65, marginBottom: '1.25rem' }}>
+                <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65, marginBottom: '1.25rem' }}>
                   {talk.date ? `${talk.event} · ${talk.date}` : talk.event}
                 </p>
 
-                <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: talk.links.length ? '1.25rem' : 0 }}>
+                <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: talk.links.length ? '1.25rem' : 0 }}>
                   {talk.description}
                 </p>
 
                 {talk.links.length > 0 && (
-                  <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.6875rem', opacity: 0.85 }}>
+                  <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: 'var(--fs-meta)', opacity: 0.85 }}>
                     {talk.links.map((link) => (
                       <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="prose-link">
                         {link.label} ↗

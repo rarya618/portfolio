@@ -10,11 +10,11 @@ export default function NotFound() {
       </Helmet>
       <Nav />
       <section style={{ padding: '8vmin 8vw' }}>
-        <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2.5rem' }}>## 404</p>
-        <p style={{ fontSize: '0.9375rem', opacity: 0.9, marginBottom: '1.5rem' }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>## 404</p>
+        <p style={{ fontSize: 'var(--fs-lead)', opacity: 0.9, marginBottom: '1.5rem' }}>
           nothing here.
         </p>
-        <p style={{ fontSize: '0.6875rem', opacity: 0.7 }}>
+        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.7 }}>
           <Link to="/" className="prose-link">← back to home</Link>
         </p>
       </section>

@@ -25,6 +25,11 @@ html {
   --mid: #FFE394;
   --light: #8BDFDD;
   --nav-h: 4.25rem;
+
+  /* type roles: labels and metadata, running text, leads and titles (titles add weight 400) */
+  --fs-meta: 0.75rem;
+  --fs-body: 0.875rem;
+  --fs-lead: 1rem;
 }
 
 *, *::before, *::after {
@@ -50,6 +55,14 @@ body {
 .font-mono {
   font-family: 'JetBrains Mono', monospace;
   font-weight: 300;
+}
+
+h1 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {

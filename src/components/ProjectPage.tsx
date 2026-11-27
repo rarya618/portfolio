@@ -35,11 +35,11 @@ export default function ProjectPage() {
       <main>
         <Nav />
         <section style={{ padding: '8vmin 8vw' }}>
-          <Link to="/#work" style={{ fontSize: '0.6875rem', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '3rem' }}>
+          <Link to="/#work" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '3rem' }}>
             ← back
           </Link>
-          <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '1rem' }}>## 404</p>
-          <p style={{ fontSize: '0.9375rem', opacity: 0.9 }}>project not found.</p>
+          <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1rem' }}>## 404</p>
+          <p style={{ fontSize: 'var(--fs-lead)', opacity: 0.9 }}>project not found.</p>
         </section>
       </main>
     );
@@ -74,7 +74,7 @@ export default function ProjectPage() {
 
         <Link
           to="/#work"
-          style={{ fontSize: '0.6875rem', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
+          style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, textDecoration: 'none', display: 'inline-block', marginBottom: '4rem' }}
         >
           ← back
         </Link>
@@ -93,10 +93,10 @@ export default function ProjectPage() {
 
         <div style={{ marginBottom: '4rem' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem', flexWrap: 'wrap' }}>
-            <p style={{ fontSize: '0.6875rem', opacity: 0.65 }}>
+            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65 }}>
               {project.mode.toLowerCase()}
             </p>
-            <p style={{ fontSize: '0.6875rem', opacity: 0.75 }}>
+            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.75 }}>
               {project.tags.map((tag, i) => {
                 const url = TECH_URLS[tag];
                 return (
@@ -115,7 +115,7 @@ export default function ProjectPage() {
             </p>
           </div>
           {(project.url || project.designUrl) && (
-            <p style={{ display: 'flex', gap: '1.5rem', marginTop: '1rem', fontSize: '0.6875rem', opacity: 0.7 }}>
+            <p style={{ display: 'flex', gap: '1.5rem', marginTop: '1rem', fontSize: 'var(--fs-meta)', opacity: 0.7 }}>
               {project.url && (
                 <a href={project.url} target="_blank" rel="noreferrer" className="prose-link">
                   view project ↗
@@ -132,11 +132,11 @@ export default function ProjectPage() {
 
         {/* summary */}
         {process ? (
-          <p style={{ fontSize: '0.9375rem', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
+          <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
             {renderWithLinks(process.summary)}
           </p>
         ) : (
-          <p style={{ fontSize: '0.9375rem', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
+          <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
             {project.description}
           </p>
         )}
@@ -144,7 +144,7 @@ export default function ProjectPage() {
         {process && (
           <>
             {/* process steps */}
-            <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2.5rem' }}>
+            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
               ## process
             </p>
 
@@ -152,14 +152,14 @@ export default function ProjectPage() {
               <div className="process-steps">
                 {process.steps.map(step => (
                   <div key={step.number} style={{ display: 'flex', gap: '2rem' }}>
-                    <span style={{ fontSize: '0.75rem', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+                    <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                       [{String(step.number).padStart(2, '0')}]
                     </span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontSize: '0.9375rem', opacity: 0.95, marginBottom: '0.625rem' }}>
+                      <p style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.625rem' }}>
                         {step.title}
                       </p>
-                      <p style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch' }}>
+                      <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch' }}>
                         {renderWithLinks(step.body)}
                       </p>
                       {/* on narrow screens the image sits under its own step instead */}
@@ -198,12 +198,12 @@ export default function ProjectPage() {
             {/* decisions */}
             {process.decisions && process.decisions.length > 0 && (
               <>
-                <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2rem' }}>
+                <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2rem' }}>
                   ## decisions
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {process.decisions.map((d, i) => (
-                    <p key={i} style={{ fontSize: '0.8125rem', lineHeight: 1.75, opacity: 0.85, maxWidth: '60ch' }}>
+                    <p key={i} style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.85, maxWidth: '60ch' }}>
                       {renderWithLinks(d)}
                     </p>
                   ))}
@@ -216,10 +216,10 @@ export default function ProjectPage() {
         {/* every case study ends by pointing at the next one, then the contact footer */}
         {next && next.slug !== project.slug && (
           <div style={{ marginTop: '6rem' }}>
-            <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '1.5rem' }}>
+            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1.5rem' }}>
               ## next
             </p>
-            <Link to={`/project/${next.slug}`} className="prose-link" style={{ fontSize: '0.9375rem', letterSpacing: '-0.01em' }}>
+            <Link to={`/project/${next.slug}`} className="prose-link" style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, letterSpacing: '-0.01em' }}>
               {next.name.toLowerCase()} →
             </Link>
           </div>

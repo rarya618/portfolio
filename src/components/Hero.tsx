@@ -24,15 +24,15 @@ export default function Hero() {
         russal arya
       </h1>
 
-      <p style={{ fontSize: '0.8125rem', opacity: 0.8, marginBottom: '1.25rem' }}>
+      <p style={{ fontSize: 'var(--fs-body)', opacity: 0.8, marginBottom: '1.25rem' }}>
         // software engineer · sydney
       </p>
 
-      <p style={{ fontSize: '0.9375rem', opacity: 0.95, maxWidth: '44ch', lineHeight: 1.75, marginBottom: '1.5rem' }}>
+      <p style={{ fontSize: 'var(--fs-lead)', opacity: 0.95, maxWidth: '44ch', lineHeight: 1.75, marginBottom: '1.5rem' }}>
         i design and build consumer apps, usually a few at once.
       </p>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: 'var(--fs-meta)' }}>
         <a href={CONTACT.resume} target="_blank" rel="noreferrer" className="prose-link" style={{ opacity: 0.85 }}>resume ↗</a>
       </div>
     </section>

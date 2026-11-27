@@ -27,27 +27,27 @@ function Bio() {
 export default function About() {
   return (
     <section id="about" style={{ padding: '8vmin 8vw' }}>
-      <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '2.5rem' }}>
+      <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
         ## about
       </p>
 
       <div className="about-layout" style={{ display: 'flex', alignItems: 'flex-start' }}>
-        <div style={{ fontSize: '0.9rem', lineHeight: 1.85, opacity: 0.95, maxWidth: '52ch', flex: '1 1 auto' }}>
+        <div style={{ fontSize: 'var(--fs-body)', lineHeight: 1.85, opacity: 0.95, maxWidth: '52ch', flex: '1 1 auto' }}>
           <Bio />
         </div>
 
         <div style={{ flexShrink: 0 }}>
-          <p style={{ fontSize: '0.6875rem', opacity: 0.8, marginBottom: '1rem' }}>stack</p>
+          <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1rem' }}>stack</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
             {STACK.map((item) => {
               const url = TECH_URLS[item];
               return url ? (
                 <a key={item} href={url} target="_blank" rel="noreferrer" className="prose-link"
-                  style={{ fontSize: '0.8125rem', opacity: 0.85 }}>
+                  style={{ fontSize: 'var(--fs-body)', opacity: 0.85 }}>
                   {item}
                 </a>
               ) : (
-                <span key={item} style={{ fontSize: '0.8125rem', opacity: 0.85 }}>{item}</span>
+                <span key={item} style={{ fontSize: 'var(--fs-body)', opacity: 0.85 }}>{item}</span>
               );
             })}
           </div>
