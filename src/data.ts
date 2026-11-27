@@ -52,16 +52,16 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 7,
-    slug: 'devfest-sydney',
-    name: 'DevFest Sydney',
+    slug: 'gdg-sydney',
+    name: 'GDG Sydney & DevFest',
     description:
-      'The website and back office for DevFest Sydney 2026, GDG Sydney\'s annual conference. Speakers, volunteers and attendees went through it: call for speakers, volunteer signups, the lineup and schedule, a job board and a post-event survey. Organisers ran reviews, emails and the crew roster from an admin panel. I was the only developer, with 475 commits from June to October.',
+      'The website and back office for GDG Sydney, including DevFest Sydney 2026, our annual conference. gdgsydney.com has the meetups, the speak form and the DevFest archive, with events, team and sponsors loaded live from Bevy. Behind it, app.gdgsydney.com is where organisers review talks, run volunteers and send every email, and where speakers sign in to manage their talks. I was the only developer, with 850+ commits across the two from June to November.',
     mode: 'Design + Engineering',
-    tags: ['Next.js', 'Tailwind', 'Firebase', 'Resend'],
-    url: 'https://devfest.gdgsydney.com',
+    tags: ['Astro', 'Next.js', 'React', 'Tailwind', 'Firebase', 'Resend'],
+    url: 'https://gdgsydney.com',
     process: {
       summary:
-        'devfest sydney is gdg sydney\'s annual conference, held on 10 october 2026 at torrens university. i built the website, and it grew into the system we ran the event on: speakers, volunteers, the schedule, and everything we needed on the day.',
+        'devfest sydney is gdg sydney\'s annual conference, held on 10 october 2026 at torrens university. i built its website, and it grew into the system we ran the event on: speakers, volunteers, the schedule, and everything we needed on the day. after the event i folded it into the chapter\'s own site, so every meetup now runs on what we built for devfest.',
       steps: [
         {
           number: 1,
@@ -83,6 +83,16 @@ export const PROJECTS: Project[] = [
           title: 'on the day',
           body: 'the last few weeks added what we needed at the venue. a job board for open roles and for attendees open to work, with every post approved first and sponsors\' roles listed first. a version of it for the screen at the venue that fits on one screen, scrolls itself when it fills up, and has a qr code to post a role. a page of starter guides for the builder\'s space. a feedback survey with an nps score, and a form for workshop credits when one workshop couldn\'t run as planned. after the event, speakers got a thank-you email with the photos and a link to claim a mug.',
         },
+        {
+          number: 5,
+          title: 'one site for the chapter',
+          body: 'gdg sydney already had its own website, an astro site where events, the team and sponsors load live from bevy so nobody updates it by hand. after devfest we had two sites and two sets of speakers, so i split them by what needs a server. everything that can be built ahead of time moved to gdgsydney.com: devfest became a section of it, with the 2026 lineup, schedule and speakers kept as an archive. the next.js app became the back office at app.gdgsydney.com, holding the admin, the form endpoints and the links in our emails. speakers became people with talks across events instead of a devfest list, past volunteers can be invited to any event, and meetup talks now go through the same review and confirmation as devfest ones.',
+        },
+        {
+          number: 6,
+          title: 'the speaker portal',
+          body: 'speakers used to only hear from us by email. now they sign in with a link we email them and see every talk and proposal they\'ve sent, across devfest and meetups. they can edit their profile, keep talks saved for later, propose one to a meetup and send it to devfest the next year. a talk shows as under review until its decision email has actually gone, so the portal never tells someone before we do. the speak form on gdgsydney.com files into the same place, and agents can use it too: llms.txt explains how, and the page offers the form as a tool to browsers that support webmcp.',
+        },
       ],
       decisions: [
         'accepting and emailing as separate steps. decisions could be made and changed before anyone heard anything.',
@@ -90,6 +100,9 @@ export const PROJECTS: Project[] = [
         'one rejection email per person, not per proposal. someone who sent three proposals gets one email that names all three.',
         'the crew is the volunteer list, not a copy. a roster is a few extra fields on each signup, and a copy would just be something else to keep in sync.',
         'the venue screen refreshes every 30 seconds instead of listening live. the job board holds private emails, so browsers can\'t read it directly.',
+        'static where it can be, a server where it has to be. content lives on the astro site, and the next.js app keeps only what needs a server.',
+        'the devfest 2026 archive is a frozen copy, not live from the back office. the event is over, so there\'s nothing to keep in sync.',
+        'speakers sign in with a single-use emailed link, not a google account. most of them only sign in a couple of times a year.',
       ],
     },
   },
@@ -135,17 +148,6 @@ export const PROJECTS: Project[] = [
         'using it myself the whole time. i ran tailr on real job listings while building it, and the resume analyser only exists because of that.',
       ],
     },
-  },
-  {
-    id: 6,
-    slug: 'gdg-sydney-website',
-    name: 'GDG Sydney website',
-    tagline: 'the website for gdg sydney, with events, team and sponsors pulled live from bevy.',
-    description:
-      'The website for GDG Sydney. Upcoming and past events, the organising team, sponsors and member numbers all load live from Bevy, so the site stays current without anyone updating it by hand. It also has a call for speakers form and the code of conduct, all built to Google\'s GDG brand guide.',
-    mode: 'Design + Engineering',
-    tags: ['Astro', 'React', 'Tailwind', 'Firebase'],
-    url: 'https://gdgsydney.com',
   },
   {
     id: 3,
@@ -330,7 +332,7 @@ export const CONSULTING: {
   availability: 'currently accepting new clients',
   forWho: 'usually early-stage startups, solo founders and small teams who need to move fast. i can build something from scratch, work in your existing codebase, or just help you make a technical call.',
   services: [
-    { label: 'full-stack web', detail: 'React · TypeScript · Firebase', proof: 'devfest-sydney' },
+    { label: 'full-stack web', detail: 'React · TypeScript · Firebase', proof: 'gdg-sydney' },
     { label: 'iOS development', detail: 'SwiftUI · MusicKit · App Store', proof: 'tracksense' },
     { label: 'firebase / backend', detail: 'auth · realtime DB · cloud functions', proof: 'checkpad' },
     { label: 'technical advisory', detail: 'stack choices · architecture · code review' },

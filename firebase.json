@@ -18,6 +18,16 @@
         "source": "/project/gdg-checkin",
         "destination": "/project/checkpad",
         "type": 301
+      },
+      {
+        "source": "/project/devfest-sydney",
+        "destination": "/project/gdg-sydney",
+        "type": 301
+      },
+      {
+        "source": "/project/gdg-sydney-website",
+        "destination": "/project/gdg-sydney",
+        "type": 301
       }
     ]
   }

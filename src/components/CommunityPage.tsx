@@ -65,8 +65,7 @@ export default function CommunityPage() {
 
         <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
           organiser for gdg sydney, a community of 2,000+ developers. i host workshops and handle the relationship between gdg sydney and google. for my own events i design everything from scratch: banners, thumbnails, presentations and display videos. i also built the{' '}
-          <Link to="/project/gdg-sydney-website" className="prose-link">chapter's website</Link> and the{' '}
-          <Link to="/project/devfest-sydney" className="prose-link">devfest sydney</Link> site we ran our conference on.
+          <Link to="/project/gdg-sydney" className="prose-link">chapter's website and back office</Link>, which we ran devfest sydney on and now run every meetup through.
         </p>
 
         <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>

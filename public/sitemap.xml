@@ -21,17 +21,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://russal.dev/project/devfest-sydney</loc>
+    <loc>https://russal.dev/project/gdg-sydney</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://russal.dev/project/tailr</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://russal.dev/project/gdg-sydney-website</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
