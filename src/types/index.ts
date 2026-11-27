@@ -12,6 +12,8 @@ export interface ProcessStep {
 
 export interface ProjectProcess {
   summary: string;
+  /** Screens of the finished product, shown first as entry 00 */
+  shipped?: StepImage[];
   steps: ProcessStep[];
   decisions?: string[];
 }

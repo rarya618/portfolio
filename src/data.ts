@@ -12,6 +12,10 @@ export const PROJECTS: Project[] = [
     url: 'https://tracksense.fm',
     designUrl: 'https://www.figma.com/design/fGNJmlirAUPAvan1Jmjf14/TrackSense',
     process: {
+      shipped: [
+        { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls, lyrics, a speaker picker and the queue' },
+        { src: '/projects/tracksense/library.webp', alt: 'the library page: tiles for songs, albums, artists and playlists above recently played, with play counts' },
+      ],
       summary:
         'had the idea about three years ago because i kept having to open the mac app just to check my listening stats. only got around to building it last september. it was the perfect excuse to learn swift, and my process for learning anything is by doing. what was supposed to be a short project kept evolving into something no other app on the store does.',
       steps: [
@@ -30,7 +34,6 @@ export const PROJECTS: Project[] = [
           number: 3,
           title: 'engineering & the pivot',
           body: 'built v1 around the system player. felt fine until i realised musickit doesn\'t expose queue items through it, which was a dead end for building anything beyond stats. switching to the application player runs a sandboxed environment inside the app separate from the system. it was disappointing at first, but it ended up being the right call. full control over playback and queue, a completely distinct experience from every other music app, and tapping a song from the dynamic island or lock screen opens tracksense instead of apple music. no other app does that. that\'s when it stopped being a stats app and became a music app powered by apple music. real-time sync runs on firebase realtime database, low latency, free to scale, and i already knew the sdk. integrating firebase into swift was a pain though. surprisingly little support out there for it.',
-          image: { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls, lyrics, a speaker picker and the queue' },
         },
         {
           number: 4,
@@ -167,6 +170,9 @@ export const PROJECTS: Project[] = [
     url: 'https://checkpad.app',
     designUrl: 'https://www.figma.com/design/PDbJHFMHYOi45MJd5ro6Lp/Checkpad',
     process: {
+      shipped: [
+        { src: '/projects/checkpad/event-analytics.webp', alt: 'event analytics: check-ins, walk-ins, the busiest 15 minutes and arrivals over time' },
+      ],
       summary:
         'a friend at [gdg sydney](/community) was venting about how painful bevy\'s check-in was. i came up with a fix and had the core working in two hours. it went on to run check-in at 14 events across two gdg chapters, and i\'ve now rebuilt it from scratch as checkpad so any meetup can use it.',
       steps: [
@@ -196,7 +202,6 @@ export const PROJECTS: Project[] = [
           number: 5,
           title: 'rebuilding it as checkpad',
           body: 'the first version proved the idea but was hard to grow, so i rebuilt it from scratch as checkpad, for any meetup rather than just gdg. this time every screen was designed in figma before any code, including the empty, error and phone states. it\'s two apps sharing one design package: an astro site for attendees and a react dashboard for organisers. it moved from realtime database to firestore, check-ins now go through an api on the server, and the database rules keep each team to its own events. sign-in is google or an emailed link, with no passwords. it has end-to-end, rules and load tests. both apps are live, and moving the old events across is next.',
-          image: { src: '/projects/checkpad/event-analytics.webp', alt: 'event analytics: check-ins, walk-ins, the busiest 15 minutes and arrivals over time' },
         },
       ],
       decisions: [
