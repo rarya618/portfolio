@@ -60,6 +60,10 @@ export const PROJECTS: Project[] = [
     tags: ['Astro', 'Next.js', 'React', 'Tailwind', 'Firebase', 'Resend'],
     url: 'https://gdgsydney.com',
     process: {
+      shipped: [
+        { src: '/projects/gdg-sydney/landing.webp', alt: 'the gdgsydney.com home page: learn. build. connect., two photos from meetups, and the next event with an rsvp button' },
+        { src: '/projects/gdg-sydney/speak-form.webp', alt: 'the speak page on gdgsydney.com, with why speak and what happens next beside the talk proposal form' },
+      ],
       summary:
         'devfest sydney is gdg sydney\'s annual conference, held on 10 october 2026 at torrens university. i built its website, and it grew into the system we ran the event on: speakers, volunteers, the schedule, and everything we needed on the day. after the event i folded it into the chapter\'s own site, so every meetup now runs on what we built for devfest.',
       steps: [
