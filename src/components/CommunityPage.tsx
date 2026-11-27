@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { GDG_EVENTS } from '../data';
 import Nav from './Nav';
+import Footer from './Footer';
 
 function renderWithLinks(text: string) {
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -162,6 +163,7 @@ export default function CommunityPage() {
           })}
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

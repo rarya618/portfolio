@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { TALKS } from '../data';
 import Nav from './Nav';
+import Footer from './Footer';
 
 export default function SpeakingPage() {
   return (
@@ -76,6 +77,7 @@ export default function SpeakingPage() {
           ))}
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

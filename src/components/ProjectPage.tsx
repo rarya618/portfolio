@@ -2,6 +2,10 @@ import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { PROJECTS, TECH_URLS } from '../data';
 import Nav from './Nav';
+import Footer from './Footer';
+
+// case studies read in the same order as the home page, looping back to the first
+const caseStudies = PROJECTS.filter(p => p.process);
 
 function renderWithLinks(text: string) {
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -42,6 +46,9 @@ export default function ProjectPage() {
   }
 
   const { process } = project;
+
+  const position = caseStudies.findIndex(p => p.slug === project.slug);
+  const next = caseStudies[(position + 1) % caseStudies.length];
 
   const stepImages = process?.steps.flatMap(step => (step.image ? [step.image] : [])) ?? [];
 
@@ -206,7 +213,20 @@ export default function ProjectPage() {
           </>
         )}
 
+        {/* every case study ends by pointing at the next one, then the contact footer */}
+        {next && next.slug !== project.slug && (
+          <div style={{ marginTop: '6rem' }}>
+            <p style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '1.5rem' }}>
+              ## next
+            </p>
+            <Link to={`/project/${next.slug}`} className="prose-link" style={{ fontSize: '0.9375rem', letterSpacing: '-0.01em' }}>
+              {next.name.toLowerCase()} →
+            </Link>
+          </div>
+        )}
+
       </section>
+      <Footer />
     </main>
   );
 }
