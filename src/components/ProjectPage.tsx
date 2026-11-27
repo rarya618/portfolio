@@ -95,18 +95,44 @@ export default function ProjectPage() {
   const [reading, setReading] = useState({ slug, id: 'overview' });
   const active = reading.slug === slug ? reading.id : 'overview';
 
-  // the rail marks whichever entry is crossing the upper third of the screen
+  // the rail marks the last entry whose top has passed the upper third of the
+  // screen, worked out from scroll position so fast scrolling can't skip a short entry
   useEffect(() => {
-    const entries = document.querySelectorAll<HTMLElement>('.cs-entry');
-    const observer = new IntersectionObserver(
-      records => {
-        const hit = records.find(r => r.isIntersecting);
-        if (hit) setReading({ slug, id: hit.target.id });
-      },
-      { rootMargin: '-30% 0px -65% 0px' },
-    );
-    entries.forEach(e => observer.observe(e));
-    return () => observer.disconnect();
+    const entries = [...document.querySelectorAll<HTMLElement>('.cs-entry')];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight / 3;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? entries[entries.length - 1]
+        : entries.filter(e => e.getBoundingClientRect().top <= line).pop() ?? entries[0];
+      // keep the same object while the entry hasn't changed, so scrolling doesn't re-render
+      if (current) setReading(prev => (prev.slug === slug && prev.id === current.id ? prev : { slug, id: current.id }));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [slug]);
+
+  // the page renders after the browser looks for a #entry, so jump to it ourselves,
+  // again once the screens above it have loaded and pushed it down
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    const jump = () => target.scrollIntoView({ behavior: 'instant' });
+    jump();
+    const above = [...document.querySelectorAll<HTMLImageElement>('.cs-main img')]
+      .filter(img => !img.complete && img.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+    above.forEach(img => { img.loading = 'eager'; img.addEventListener('load', jump, { once: true }); });
+    return () => above.forEach(img => img.removeEventListener('load', jump));
   }, [slug]);
 
   if (!project) return <NotFound />;
@@ -193,7 +219,7 @@ export default function ProjectPage() {
               </p>
             </section>
 
-            {/* on narrow screens the index follows what shipped, so the work still leads */}
+            {/* on phones the index follows what shipped, so the work still leads */}
             <EntryIndex entries={index} active={active} className="cs-index-inline" />
 
             {steps.map(step => {

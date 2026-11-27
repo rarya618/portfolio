@@ -395,8 +395,16 @@ main:focus {
   }
 }
 
-/* the entry index needs room beside the log; below this it goes and the log runs alone */
+/* a narrower rail on tablets and small laptop windows */
 @media (max-width: 1024px) {
+  .cs-grid {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+}
+
+/* on phones there's no room beside the log; the index sits inline after what shipped */
+@media (max-width: 768px) {
   .cs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
