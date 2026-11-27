@@ -39,7 +39,7 @@ iOS and web music app powered by Apple Music. Started as a stats tracker, evolve
   - Originally a 3x3 grid for recents and top songs
   - Picker at the top to switch between views
   - Looked clunky, caused loading issues, required UI workarounds
-  - Redesigned as vertical scroll with 6 items per section + see all button
+  - Redesigned as vertical scroll with 5 items per section + see more button
   - One change that enabled system defaults, improved loading, and removed workarounds
 - Stats page was favourite design for the longest time
 - Now playing page was what inspired going for the full Apple Music experience
