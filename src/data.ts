@@ -76,6 +76,7 @@ export const PROJECTS: Project[] = [
           number: 2,
           title: 'reviewing and confirming speakers',
           body: 'behind it is an admin panel, with google sign-in limited to the organisers. we review proposals there and accept or reject them. accepting someone and telling them are separate steps, so decisions and emails don\'t have to happen at the same time. accepted speakers get a link to confirm, then their free ticket, then a calendar invite for their session. only confirmed speakers show up on the public lineup and schedule. rejections go out once per person, listing every proposal they sent, and nobody who is speaking gets one.',
+          image: { src: '/projects/gdg-sydney/admin-proposals.webp', alt: 'the talk proposals list in the admin, with each talk\'s track, status and next step: accept, send ticket, or send the acceptance or rejection email', caption: 'made-up seed data, not real speakers.' },
         },
         {
           number: 3,
@@ -96,6 +97,7 @@ export const PROJECTS: Project[] = [
           number: 6,
           title: 'the speaker portal',
           body: 'speakers used to only hear from us by email. now they sign in with a link we email them and see every talk and proposal they\'ve sent, across devfest and meetups. they can edit their profile, keep talks saved for later, propose one to a meetup and send it to devfest the next year. a talk shows as under review until its decision email has actually gone, so the portal never tells someone before we do. the speak form on gdgsydney.com files into the same place, and agents can use it too: llms.txt explains how, and the page offers the form as a tool to browsers that support webmcp.',
+          image: { src: '/projects/gdg-sydney/speaker-portal.webp', alt: 'the speaker portal: a speaker badge beside their agenda, with a keynote at devfest marked sent, accepted, confirmed and on stage, and a list of saved talks', caption: 'made-up seed data, not a real speaker.' },
         },
       ],
       decisions: [
