@@ -61,8 +61,8 @@ export const PROJECTS: Project[] = [
     url: 'https://gdgsydney.com',
     process: {
       shipped: [
-        { src: '/projects/gdg-sydney/landing.webp', alt: 'the gdgsydney.com home page: learn. build. connect., two photos from meetups, and the next event with an rsvp button', rounded: true },
-        { src: '/projects/gdg-sydney/speak-form.webp', alt: 'the speak page on gdgsydney.com, with why speak and what happens next beside the talk proposal form', rounded: true },
+        { src: '/projects/gdg-sydney/landing.webp', alt: 'the gdgsydney.com home page: learn. build. connect., two photos from meetups, and the next event with an rsvp button', desktop: true },
+        { src: '/projects/gdg-sydney/speak-form.webp', alt: 'the speak page on gdgsydney.com, with why speak and what happens next beside the talk proposal form', desktop: true },
       ],
       summary:
         'devfest sydney is gdg sydney\'s annual conference, held on 10 october 2026 at torrens university. i built its website, and it grew into the system we ran the event on: speakers, volunteers, the schedule, and everything we needed on the day. after the event i folded it into the chapter\'s own site, so every meetup now runs on what we built for devfest.',
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
           number: 2,
           title: 'reviewing and confirming speakers',
           body: 'behind it is an admin panel, with google sign-in limited to the organisers. we review proposals there and accept or reject them. accepting someone and telling them are separate steps, so decisions and emails don\'t have to happen at the same time. accepted speakers get a link to confirm, then their free ticket, then a calendar invite for their session. only confirmed speakers show up on the public lineup and schedule. rejections go out once per person, listing every proposal they sent, and nobody who is speaking gets one.',
-          image: { src: '/projects/gdg-sydney/admin-proposals.webp', alt: 'the talk proposals list in the admin, with each talk\'s track, status and next step: accept, send ticket, or send the acceptance or rejection email', caption: 'made-up seed data, not real speakers.', rounded: true },
+          image: { src: '/projects/gdg-sydney/admin-proposals.webp', alt: 'the talk proposals list in the admin, with each talk\'s track, status and next step: accept, send ticket, or send the acceptance or rejection email', caption: 'made-up seed data, not real speakers.', desktop: true },
         },
         {
           number: 3,
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
           number: 6,
           title: 'the speaker portal',
           body: 'speakers used to only hear from us by email. now they sign in with a link we email them and see every talk and proposal they\'ve sent, across devfest and meetups. they can edit their profile, keep talks saved for later, propose one to a meetup and send it to devfest the next year. a talk shows as under review until its decision email has actually gone, so the portal never tells someone before we do. the speak form on gdgsydney.com files into the same place, and agents can use it too: llms.txt explains how, and the page offers the form as a tool to browsers that support webmcp.',
-          image: { src: '/projects/gdg-sydney/speaker-portal.webp', alt: 'the speaker portal: a speaker badge beside their agenda, with a keynote at devfest marked sent, accepted, confirmed and on stage, and a list of saved talks', caption: 'made-up seed data, not a real speaker.', rounded: true },
+          image: { src: '/projects/gdg-sydney/speaker-portal.webp', alt: 'the speaker portal: a speaker badge beside their agenda, with a keynote at devfest marked sent, accepted, confirmed and on stage, and a list of saved talks', caption: 'made-up seed data, not a real speaker.', desktop: true },
         },
       ],
       decisions: [

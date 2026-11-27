@@ -60,7 +60,7 @@ function Screens({ images, eager = false }: { images: StepImage[]; eager?: boole
           <img
             src={image.src}
             alt={image.alt}
-            className={image.rounded ? 'cs-rounded' : undefined}
+            className={image.desktop ? 'cs-desktop' : undefined}
             loading={eager ? 'eager' : 'lazy'}
             fetchPriority={eager && i === 0 ? 'high' : undefined}
           />

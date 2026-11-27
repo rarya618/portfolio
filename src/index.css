@@ -309,8 +309,13 @@ main:focus {
   border-radius: 4px;
 }
 
-.cs-shots img.cs-rounded {
+.cs-shots img.cs-desktop {
   border-radius: 12px;
+}
+
+/* a lone desktop screen lines up with the text above it instead of running the full column */
+.cs-shots:not(.cs-shots-row) img.cs-desktop {
+  max-width: min(100%, 62ch);
 }
 
 .cs-shots figcaption {
