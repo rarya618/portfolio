@@ -169,7 +169,7 @@ export default function ProjectPage() {
                           src={step.image.src}
                           alt={step.image.alt}
                           loading="lazy"
-                          style={{ opacity: 0.9, borderRadius: '4px' }}
+                          style={{ borderRadius: '4px' }}
                         />
                       )}
                     </div>
@@ -187,7 +187,7 @@ export default function ProjectPage() {
                         src={image.src}
                         alt={image.alt}
                         loading="lazy"
-                        style={{ opacity: 0.9, borderRadius: '4px' }}
+                        style={{ borderRadius: '4px' }}
                       />
                     </div>
                   ))}

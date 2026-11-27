@@ -109,7 +109,7 @@ export default function CommunityPage() {
                             src={event.assets.banner}
                             alt={`${event.title} banner`}
                             loading="lazy"
-                            style={{ width: '100%', borderRadius: '4px', display: 'block', opacity: 0.9 }}
+                            style={{ width: '100%', borderRadius: '4px', display: 'block' }}
                           />
                         </div>
                       )}
@@ -120,7 +120,7 @@ export default function CommunityPage() {
                             src={event.assets.thumbnail}
                             alt={`${event.title} thumbnail`}
                             loading="lazy"
-                            style={{ width: '100%', borderRadius: '4px', display: 'block', opacity: 0.9 }}
+                            style={{ width: '100%', borderRadius: '4px', display: 'block' }}
                           />
                         </div>
                       )}
