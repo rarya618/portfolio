@@ -22,7 +22,7 @@ It is a showcase, not a job-search page. Don't add open-to-work wording, "availa
 
 ## Positioning
 
-An engineer first: Russal ships production iOS and web apps, mostly solo, and design is a real strength alongside that. Case studies tell what actually happened, including the dead ends: the MusicKit system-player pivot, the PDF parser that read nothing, the Checkpad rebuild. Projects have real users and real numbers (for example Checkpad: 14 events, 1,040 check-ins). Community work (organising GDG Sydney, building DevFest Sydney 2026) shows that the things Russal builds get used.
+An engineer first: Russal ships production iOS and web apps, mostly solo, and design is a real strength alongside that. Case studies tell what actually happened, including the dead ends: the MusicKit system-player pivot, the PDF parser that read nothing, the Checkpad rebuild. Projects have real users and real numbers (for example Checkpad: 14 events, 1,040 check-ins). Community work (organising GDG Sydney, building the site DevFest Sydney 2026 and every meetup run on) shows that the things Russal builds get used.
 
 ## Operating Context
 
@@ -48,7 +48,7 @@ An engineer first: Russal ships production iOS and web apps, mostly solo, and de
 
 ## Evidence on Hand
 
-- Shipped projects with live URLs: TrackSense (tracksense.fm, App Store), Checkpad (checkpad.app), DevFest Sydney 2026 (devfest.gdgsydney.com, 475 commits, sole developer), GDG Sydney website (gdgsydney.com), Tailr (tailr.russal.dev). DermaNote has no public URL.
+- Shipped projects with live URLs: TrackSense (tracksense.fm, App Store), Checkpad (checkpad.app), GDG Sydney & DevFest (gdgsydney.com and its back office app.gdgsydney.com, which DevFest Sydney 2026 ran on; 850+ commits across both repos, sole developer), Tailr (tailr.russal.dev). DermaNote has no public URL.
 - Case-study images in `public/projects/`; Checkpad Figma file linked from its case study.
 - GDG Sydney events in `GDG_EVENTS`; one talk (DevFest Melbourne 2026, Firebase presence) with a demo and code.
 - No testimonials, client logos or consulting case studies exist yet. Don't invent them.
