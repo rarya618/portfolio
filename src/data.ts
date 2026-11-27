@@ -35,6 +35,7 @@ export const PROJECTS: Project[] = [
           number: 3,
           title: 'engineering & the pivot',
           body: 'built v1 around the system player. felt fine until i realised musickit doesn\'t expose queue items through it, which was a dead end for building anything beyond stats. switching to the application player runs a sandboxed environment inside the app separate from the system. it was disappointing at first, but it ended up being the right call. full control over playback and queue, a completely distinct experience from every other music app, and tapping a song from the dynamic island or lock screen opens tracksense instead of apple music. no other app does that. that\'s when it stopped being a stats app and became a music app powered by apple music. real-time sync runs on firebase realtime database, low latency, free to scale, and i already knew the sdk. integrating firebase into swift was a pain though. surprisingly little support out there for it.',
+          image: { src: '/projects/tracksense/mini-player.webp', alt: 'the web mini player, coloured green from the album artwork, showing carry you home playing through earpods on an iphone, with a progress bar and playback controls', caption: 'the mini player on the web, controlling what\'s playing on the phone.', desktop: true },
         },
         {
           number: 4,
