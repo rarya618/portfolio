@@ -8,19 +8,19 @@ const other = PROJECTS.filter(p => !p.process);
 export default function Work() {
   return (
     <section id="work" style={{ padding: '8vmin 8vw' }}>
-      <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
-        ## work
-      </p>
+      <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
+        <span aria-hidden="true">## </span>work
+      </h2>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
         {featured.map((project, i) => (
           <div key={project.id} className="work-row" style={{ display: 'flex' }}>
-            <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+            <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
               [{String(i + 1).padStart(2, '0')}]
             </span>
 
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ marginBottom: '0.5rem' }}>
+              <h3 style={{ marginBottom: '0.5rem' }}>
                 <Link
                   to={`/project/${project.slug}`}
                   className="prose-link"
@@ -28,7 +28,7 @@ export default function Work() {
                 >
                   {project.name}
                 </Link>
-              </div>
+              </h3>
 
               <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch', marginBottom: '0.875rem' }}>
                 {project.description}

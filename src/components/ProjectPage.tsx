@@ -132,21 +132,21 @@ export default function ProjectPage() {
         {process && (
           <>
             {/* process steps */}
-            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
-              ## process
-            </p>
+            <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
+              <span aria-hidden="true">## </span>process
+            </h2>
 
             <div className="process-layout" style={{ marginBottom: '5rem' }}>
               <div className="process-steps">
                 {process.steps.map(step => (
                   <div key={step.number} style={{ display: 'flex', gap: '2rem' }}>
-                    <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+                    <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                       [{String(step.number).padStart(2, '0')}]
                     </span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.625rem' }}>
+                      <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.625rem' }}>
                         {step.title}
-                      </p>
+                      </h3>
                       <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.9, maxWidth: '60ch' }}>
                         {renderWithLinks(step.body)}
                       </p>
@@ -186,9 +186,9 @@ export default function ProjectPage() {
             {/* decisions */}
             {process.decisions && process.decisions.length > 0 && (
               <>
-                <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2rem' }}>
-                  ## decisions
-                </p>
+                <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2rem' }}>
+                  <span aria-hidden="true">## </span>decisions
+                </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {process.decisions.map((d, i) => (
                     <p key={i} style={{ fontSize: 'var(--fs-body)', lineHeight: 1.75, opacity: 0.85, maxWidth: '60ch' }}>
@@ -204,9 +204,9 @@ export default function ProjectPage() {
         {/* every case study ends by pointing at the next one, then the contact footer */}
         {next && next.slug !== project.slug && (
           <div style={{ marginTop: '6rem' }}>
-            <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1.5rem' }}>
-              ## next
-            </p>
+            <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '1.5rem' }}>
+              <span aria-hidden="true">## </span>next
+            </h2>
             <Link to={`/project/${next.slug}`} className="prose-link" style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, letterSpacing: '-0.01em' }}>
               {next.name.toLowerCase()} →
             </Link>

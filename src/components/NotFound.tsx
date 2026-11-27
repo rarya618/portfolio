@@ -13,7 +13,7 @@ export default function NotFound() {
       </Helmet>
       <Nav />
       <section style={{ padding: '8vmin 8vw' }}>
-        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>## 404</p>
+        <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}><span aria-hidden="true">## </span>404</h2>
         <p style={{ fontSize: 'var(--fs-lead)', opacity: 0.9, marginBottom: '3rem' }}>
           nothing here. maybe one of these?
         </p>

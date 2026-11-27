@@ -69,9 +69,9 @@ export default function CommunityPage() {
           <Link to="/project/devfest-sydney" className="prose-link">devfest sydney</Link> site we ran our conference on.
         </p>
 
-        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>
-          ## events
-        </p>
+        <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>
+          <span aria-hidden="true">## </span>events
+        </h2>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
           {GDG_EVENTS.map((event, i) => {
@@ -80,13 +80,13 @@ export default function CommunityPage() {
 
             return (
               <div key={event.id} style={{ display: 'flex', gap: '2rem' }}>
-                <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+                <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                   [{String(i + 1).padStart(2, '0')}]
                 </span>
 
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-                    <p style={{ fontSize: 'var(--fs-lead)', fontWeight: 400 }}>{event.title}</p>
+                    <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400 }}>{event.title}</h3>
                     {event.status === 'rescheduled' && (
                       <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.65 }}>rescheduled</span>
                     )}

@@ -27,9 +27,9 @@ function Bio() {
 export default function About() {
   return (
     <section id="about" style={{ padding: '8vmin 8vw' }}>
-      <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
-        ## about
-      </p>
+      <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
+        <span aria-hidden="true">## </span>about
+      </h2>
 
       <div className="about-layout" style={{ display: 'flex', alignItems: 'flex-start' }}>
         <div style={{ fontSize: 'var(--fs-body)', lineHeight: 1.85, opacity: 0.95, maxWidth: '52ch', flex: '1 1 auto' }}>

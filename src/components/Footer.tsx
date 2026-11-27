@@ -4,9 +4,9 @@ import { CONTACT } from '../data';
 export default function Footer() {
   return (
     <footer id="contact" style={{ padding: '8vmin 8vw 6vmin' }}>
-      <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
-        ## contact
-      </p>
+      <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '2.5rem' }}>
+        <span aria-hidden="true">## </span>contact
+      </h2>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
         <a href={`mailto:${CONTACT.email}`} style={{ fontSize: 'var(--fs-body)', opacity: 0.95 }}>

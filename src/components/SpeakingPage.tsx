@@ -41,19 +41,19 @@ export default function SpeakingPage() {
           talks i've given, with the slides, code and demos where i have them.
         </p>
 
-        <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>
-          ## talks
-        </p>
+        <h2 style={{ fontSize: 'var(--fs-meta)', opacity: 0.8, marginBottom: '3rem' }}>
+          <span aria-hidden="true">## </span>talks
+        </h2>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
           {TALKS.map((talk, i) => (
             <div key={talk.id} style={{ display: 'flex', gap: '2rem' }}>
-              <span style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
+              <span aria-hidden="true" style={{ fontSize: 'var(--fs-meta)', opacity: 0.7, paddingTop: '0.125rem', flexShrink: 0 }}>
                 [{String(i + 1).padStart(2, '0')}]
               </span>
 
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.5rem' }}>{talk.title}</p>
+                <h3 style={{ fontSize: 'var(--fs-lead)', fontWeight: 400, marginBottom: '0.5rem' }}>{talk.title}</h3>
 
                 <p style={{ fontSize: 'var(--fs-meta)', opacity: 0.65, marginBottom: '1.25rem' }}>
                   {talk.date ? `${talk.event} · ${talk.date}` : talk.event}
