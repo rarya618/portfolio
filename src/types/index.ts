@@ -3,6 +3,8 @@ export interface StepImage {
   alt: string;
   /** A short visible label under the image, e.g. "before" */
   caption?: string;
+  /** Rounds the corners more, for desktop screenshots that have no frame of their own */
+  rounded?: boolean;
 }
 
 export interface ProcessStep {
