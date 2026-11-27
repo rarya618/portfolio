@@ -10,11 +10,11 @@ export default function ConsultingPage() {
   return (
     <main id="main" tabIndex={-1}>
       <Helmet>
-        <title>Consulting — Russal Arya</title>
-        <meta name="description" content="Contract engineering work with startups and studios — full-stack web, iOS, Firebase, and technical advisory." />
+        <title>Consulting · Russal Arya</title>
+        <meta name="description" content="Contract engineering work with startups and studios: full-stack web, iOS, Firebase, and technical advisory." />
         <link rel="canonical" href="https://russal.dev/consulting" />
-        <meta property="og:title" content="Consulting — Russal Arya" />
-        <meta property="og:description" content="Contract engineering work with startups and studios — full-stack web, iOS, Firebase, and technical advisory." />
+        <meta property="og:title" content="Consulting · Russal Arya" />
+        <meta property="og:description" content="Contract engineering work with startups and studios: full-stack web, iOS, Firebase, and technical advisory." />
         <meta property="og:url" content="https://russal.dev/consulting" />
       </Helmet>
 

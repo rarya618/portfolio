@@ -40,7 +40,7 @@ export default function ProjectPage() {
 
   const stepImages = process?.steps.flatMap(step => (step.image ? [step.image] : [])) ?? [];
 
-  const pageTitle = `${project.name} — Russal Arya`;
+  const pageTitle = `${project.name} · Russal Arya`;
   const pageDesc = project.process?.summary.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') ?? project.description;
   const pageUrl = `https://russal.dev/project/${project.slug}`;
 

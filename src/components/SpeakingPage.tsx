@@ -8,10 +8,10 @@ export default function SpeakingPage() {
   return (
     <main id="main" tabIndex={-1}>
       <Helmet>
-        <title>Speaking — Russal Arya</title>
+        <title>Speaking · Russal Arya</title>
         <meta name="description" content="Talks by Russal Arya, including how Firebase detects disconnects, from DevFest Melbourne 2026." />
         <link rel="canonical" href="https://russal.dev/speaking" />
-        <meta property="og:title" content="Speaking — Russal Arya" />
+        <meta property="og:title" content="Speaking · Russal Arya" />
         <meta property="og:description" content="Talks by Russal Arya, including how Firebase detects disconnects, from DevFest Melbourne 2026." />
         <meta property="og:url" content="https://russal.dev/speaking" />
       </Helmet>

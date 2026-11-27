@@ -266,7 +266,7 @@ export const GDG_EVENTS: GDGEvent[] = [
   },
   {
     id: 3,
-    title: '"i build with ai, and so can you" — a gemini x android studio workshop',
+    title: '"i build with ai, and so can you": a gemini x android studio workshop',
     description: 'a hands-on workshop on using gemini in android studio. i looked after the speakers flying in from melbourne, and it\'s where [checkpad](/project/checkpad) debuted. good turnout.',
     assets: {
       banner: '',

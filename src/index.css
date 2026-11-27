@@ -22,8 +22,6 @@ html {
 :root {
   --bg: #0D1520;
   --fg: #E0DDD7;
-  --mid: #FFE394;
-  --light: #8BDFDD;
   --nav-h: 4.25rem;
 
   /* type roles: labels and metadata, running text, leads and titles (titles add weight 400) */
@@ -46,15 +44,6 @@ body {
   text-transform: lowercase;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-.font-serif {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-}
-
-.font-mono {
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 300;
 }
 
 h1 {

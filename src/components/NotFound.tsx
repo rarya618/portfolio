@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main id="main" tabIndex={-1}>
       <Helmet>
-        <title>404 — Russal Arya</title>
+        <title>404 · Russal Arya</title>
       </Helmet>
       <Nav />
       <section style={{ padding: '8vmin 8vw' }}>

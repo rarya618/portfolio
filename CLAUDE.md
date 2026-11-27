@@ -34,4 +34,4 @@ Single-theme React 19 portfolio with client-side routing (`react-router-dom`). `
 
 **SEO:** each route sets its own `<title>`, description, canonical and Open Graph tags with `react-helmet-async`. Update `public/sitemap.xml` when adding routes or projects.
 
-**Styling:** Tailwind CSS v4 via `@tailwindcss/vite`, but components mostly use inline `style` props. Global tokens (`--bg`, `--fg`, `--mid`, `--light`), fonts (JetBrains Mono body, Cormorant Garamond via `.font-serif`), the lowercase text transform and shared classes like `.prose-link` live in `src/index.css`.
+**Styling:** Tailwind CSS v4 via `@tailwindcss/vite`, but components mostly use inline `style` props. Global tokens (`--bg`, `--fg`, and the type scale `--fs-meta` / `--fs-body` / `--fs-lead`), the font (JetBrains Mono 300, with 400 for titles), the lowercase text transform and shared classes like `.prose-link` live in `src/index.css`.
