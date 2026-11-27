@@ -23,13 +23,13 @@ export const PROJECTS: Project[] = [
           number: 2,
           title: 'design',
           body: 'jumped straight into figma before writing any swift. the first thing i designed was the landing page. initially a 3x3 grid for recents and top songs with a picker at the top to switch views. it looked clunky, caused loading issues, and needed workarounds i didn\'t want. redesigned it as a vertical scroll with six items per section and a see all button. that one change let me use system defaults throughout, improved loading, and removed all the workarounds.',
-          image: { src: '/projects/tracksense/landing-redesign.webp', alt: 'the first landing page, a sideways-scrolling grid with a recents, songs, albums and artists picker, next to the redesign: a vertical stats page with total hours played and a top five list with see all' },
+          image: { src: '/projects/tracksense/landing-redesign.webp', alt: 'the first library page, a sideways-scrolling grid with a recents, songs, albums and artists picker, next to the redesign: tiles for songs, albums, artists and playlists above a vertical recently played list with see more' },
         },
         {
           number: 3,
           title: 'engineering & the pivot',
           body: 'built v1 around the system player. felt fine until i realised musickit doesn\'t expose queue items through it, which was a dead end for building anything beyond stats. switching to the application player runs a sandboxed environment inside the app separate from the system. it was disappointing at first, but it ended up being the right call. full control over playback and queue, a completely distinct experience from every other music app, and tapping a song from the dynamic island or lock screen opens tracksense instead of apple music. no other app does that. that\'s when it stopped being a stats app and became a music app powered by apple music. real-time sync runs on firebase realtime database, low latency, free to scale, and i already knew the sdk. integrating firebase into swift was a pain though. surprisingly little support out there for it.',
-          image: { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls and a speaker picker' },
+          image: { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls, lyrics, a speaker picker and the queue' },
         },
         {
           number: 4,
