@@ -20,7 +20,7 @@ export default function Community() {
           </p>
           <p style={{ fontSize: '0.6875rem', opacity: 0.7 }}>
             <Link to="/community" className="prose-link">
-              see design work →
+              see events →
             </Link>
           </p>
         </div>

@@ -27,11 +27,11 @@ export default function CommunityPage() {
   return (
     <main>
       <Helmet>
-        <title>GDG Sydney — Russal Arya</title>
-        <meta name="description" content="Design work produced for GDG Sydney — banners, thumbnails, presentations, and display videos across 5 events." />
+        <title>GDG Sydney · Russal Arya</title>
+        <meta name="description" content="Russal Arya organises GDG Sydney, a community of 2,000+ developers. The events they have hosted and run, from workshops to talks." />
         <link rel="canonical" href="https://russal.dev/community" />
-        <meta property="og:title" content="GDG Sydney — Russal Arya" />
-        <meta property="og:description" content="Design work produced for GDG Sydney — banners, thumbnails, presentations, and display videos across 5 events." />
+        <meta property="og:title" content="GDG Sydney · Russal Arya" />
+        <meta property="og:description" content="Russal Arya organises GDG Sydney, a community of 2,000+ developers. The events they have hosted and run, from workshops to talks." />
         <meta property="og:url" content="https://russal.dev/community" />
       </Helmet>
 
@@ -53,13 +53,14 @@ export default function CommunityPage() {
           opacity: 1,
           marginBottom: '2rem',
         }}>
-          <a href="https://gdg.community.dev/gdg-sydney/" target="_blank" rel="noreferrer" className="prose-link">
-            gdg sydney
-          </a>
+          gdg sydney
         </h1>
 
-        <p style={{ fontSize: '0.6875rem', opacity: 0.65, marginBottom: '4rem' }}>
-          organiser · designer · host
+        <p style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.6875rem', marginBottom: '4rem' }}>
+          <span style={{ opacity: 0.65 }}>organiser · designer · host</span>
+          <a href="https://gdg.community.dev/gdg-sydney/" target="_blank" rel="noreferrer" className="prose-link" style={{ opacity: 0.7 }}>
+            chapter page ↗
+          </a>
         </p>
 
         <p style={{ fontSize: '0.9375rem', lineHeight: 1.85, opacity: 0.9, maxWidth: '60ch', marginBottom: '5rem' }}>
