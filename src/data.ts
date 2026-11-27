@@ -13,8 +13,9 @@ export const PROJECTS: Project[] = [
     designUrl: 'https://www.figma.com/design/fGNJmlirAUPAvan1Jmjf14/TrackSense',
     process: {
       shipped: [
-        { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls, lyrics, a speaker picker and the queue' },
+        { src: '/projects/tracksense/now-playing.webp', alt: 'the tracksense player, coloured green from the album artwork, with playback controls, a speaker picker, lyrics and the queue' },
         { src: '/projects/tracksense/library.webp', alt: 'the library page: tiles for songs, albums, artists and playlists above recently played, with play counts' },
+        { src: '/projects/tracksense/songs.webp', alt: 'the songs list, a to z with play counts beside each song, an alphabet index down the side and the mini player above the tab bar' },
       ],
       summary:
         'had the idea about three years ago because i kept having to open the mac app just to check my listening stats. only got around to building it last september. it was the perfect excuse to learn swift, and my process for learning anything is by doing. what was supposed to be a short project kept evolving into something no other app on the store does.',
